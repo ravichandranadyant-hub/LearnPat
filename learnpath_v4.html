@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnPath — Free Learning Navigator | Class 9 to College & AP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0F14;--surface:#141720;--card:#1A1E2C;--card2:#1F2435;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#E8EAF0;--muted:#7A7F96;--soft:#4A5068;
+  --gold:#F5C842;--gold-dim:rgba(245,200,66,0.1);--gold-glow:rgba(245,200,66,0.2);
+  --blue:#4A9EF5;--blue-dim:rgba(74,158,245,0.1);
+  --green:#3DD68C;--green-dim:rgba(61,214,140,0.08);
+  --red:#F56E6E;--red-dim:rgba(245,110,110,0.08);
+  --purple:#A78BFA;--purple-dim:rgba(167,139,250,0.08);
+  --orange:#FB923C;--orange-dim:rgba(251,146,60,0.08);
+  --teal:#2DD4BF;--teal-dim:rgba(45,212,191,0.08);
+  --pink:#F472B6;--pink-dim:rgba(244,114,182,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;height:56px;background:rgba(13,15,20,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.03em;color:var(--text);cursor:pointer;}
+.logo span{color:var(--gold);}
+.nav-mid{display:flex;gap:2px;}
+.nb{padding:6px 11px;border-radius:8px;font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all 0.15s;}
+.nb:hover,.nb.active{background:var(--card2);color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.ns{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:5px 11px;}
+.ns input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:180px;font-family:'IBM Plex Sans',sans-serif;}
+.ns input::placeholder{color:var(--soft);}
+.tbadge{background:var(--gold-dim);border:1px solid var(--gold-glow);color:var(--gold);font-size:11px;font-weight:600;padding:4px 10px;border-radius:50px;white-space:nowrap;}
+.nav-mentor-btn{background:var(--teal);color:#0D0F14;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;}
+
+.page{display:none;min-height:100vh;padding-top:56px;position:relative;z-index:1;}
+.page.active{display:block;}
+
+.btn-gold{background:var(--gold);color:#0D0F14;padding:11px 26px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all 0.2s;}
+.btn-gold:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--muted);padding:11px 26px;border-radius:10px;font-size:14px;border:1px solid var(--border2);cursor:pointer;font-family:'IBM Plex Sans',sans-serif;}
+.btn-ghost:hover{color:var(--text);}
+.btn-teal{background:var(--teal);color:#0D0F14;padding:11px 26px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;}
+.sec-h2{font-family:'Syne',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:0.75rem;}
+
+/* HOME */
+.hero{padding:4rem 2.5rem 2.5rem;max-width:1200px;margin:0 auto;text-align:center;}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);border:1px solid var(--gold-glow);color:var(--gold);font-size:12px;font-weight:500;padding:5px 14px;border-radius:50px;margin-bottom:1.5rem;letter-spacing:0.04em;}
+.hbadge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(34px,5.5vw,64px);font-weight:800;line-height:1.06;letter-spacing:-0.04em;margin-bottom:1rem;}
+.hero h1 .hl{color:var(--gold);}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:560px;margin:0 auto 2rem;font-weight:300;}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.how-strip{display:flex;max-width:900px;margin:0 auto 2.5rem;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.hs{flex:1;padding:1.1rem;border-right:1px solid var(--border);text-align:center;}
+.hs:last-child{border-right:none;}
+.hs-icon{font-size:20px;margin-bottom:0.4rem;display:block;}
+.hs-t{font-size:13px;font-weight:600;margin-bottom:2px;}
+.hs-d{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* PROBLEM */
+.prob-wrap{max-width:1100px;margin:0 auto;padding:3rem 2.5rem;}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;margin-top:2.5rem;}
+.pp{display:flex;gap:12px;align-items:flex-start;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:0.85rem;}
+.pp-icon{font-size:18px;flex-shrink:0;}
+.pp-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.pp-text{font-size:12px;color:var(--muted);line-height:1.65;}
+.sf{display:flex;gap:12px;align-items:flex-start;padding:0.9rem 1rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;}
+.sf-num{width:28px;height:28px;border-radius:8px;background:var(--gold-dim);color:var(--gold);font-family:'Syne',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sf-text{font-size:13px;color:var(--muted);line-height:1.5;}
+.sf-text strong{color:var(--text);}
+
+/* FILTER */
+.level-filter{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.lf-btn{padding:7px 16px;border-radius:50px;font-size:12px;font-weight:500;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all 0.15s;}
+.lf-btn:hover{border-color:var(--border2);color:var(--text);}
+.lf-btn.active{background:var(--gold-dim);border-color:var(--gold-glow);color:var(--gold);}
+
+/* SUBJECTS */
+.sw{max-width:1200px;margin:0 auto;padding:0 2.5rem 4rem;}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.25rem;}
+.sl{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.sc:hover{background:var(--card2);transform:translateY(-2px);border-color:var(--border2);}
+.sc:hover::before{transform:scaleX(1);}
+.si{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:0.85rem;}
+.sn{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px;}
+.sd{font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:0.85rem;}
+.sm{display:flex;gap:0.85rem;font-size:11px;color:var(--soft);}
+.ap-tag{font-size:10px;background:var(--purple-dim);color:var(--purple);padding:2px 7px;border-radius:50px;font-weight:600;display:inline-block;margin-bottom:0.5rem;}
+
+/* SUBJECT/LESSON LAYOUT */
+.subj-header{padding:1.75rem 2.5rem 0;max-width:1200px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;background:none;border:none;font-family:'IBM Plex Sans',sans-serif;margin-bottom:1.1rem;transition:color 0.15s;}
+.back-btn:hover{color:var(--text);}
+.spt{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:3px;}
+.spd{font-size:13px;color:var(--muted);font-weight:300;}
+.tl{display:grid;grid-template-columns:270px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 160px);}
+.tsb{border-right:1px solid var(--border);padding:1.1rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;}
+.tsb::-webkit-scrollbar{width:3px;}
+.tsb::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.sbl{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--soft);margin-bottom:0.6rem;}
+.ti{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:2px;}
+.ti:hover{background:var(--card);}
+.ti.active{background:var(--gold-dim);}
+.ti.active .tin{color:var(--gold);}
+.ti.done .tin{color:var(--soft);text-decoration:line-through;}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--soft);flex-shrink:0;}
+.ti.active .tdot,.ti.done .tdot{background:var(--green);}
+.tin{font-size:12px;color:var(--muted);flex:1;line-height:1.4;}
+.vcc{font-size:10px;color:var(--soft);background:var(--card2);padding:1px 6px;border-radius:4px;flex-shrink:0;}
+.lp{padding:1.5rem 2rem;overflow-y:auto;}
+.lt{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.lm{display:flex;gap:1.25rem;font-size:12px;color:var(--soft);margin-bottom:1.25rem;flex-wrap:wrap;align-items:center;}
+.ltabs{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.5rem;width:fit-content;}
+.ltab{padding:8px 18px;font-size:13px;font-weight:500;border:none;background:none;color:var(--muted);cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all 0.15s;border-right:1px solid var(--border);}
+.ltab:last-child{border-right:none;}
+.ltab.active{background:var(--card2);color:var(--text);}
+.tp{display:none;}
+.tp.active{display:block;}
+
+/* VIDEO CARDS — ordered list */
+.ext-note{background:var(--blue-dim);border:1px solid rgba(74,158,245,0.15);border-radius:10px;padding:0.7rem 1rem;font-size:12px;color:var(--blue);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.playlist-note{background:var(--gold-dim);border:1px solid var(--gold-glow);border-radius:10px;padding:0.7rem 1rem;font-size:12px;color:var(--gold);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.vst{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin:1.25rem 0 0.75rem;}
+.vst:first-of-type{margin-top:0;}
+.vcs{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1rem;}
+.vc{display:flex;gap:0.85rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:0.8rem 1rem;text-decoration:none;color:inherit;transition:all 0.18s;position:relative;}
+.vc:hover{background:var(--card2);border-color:var(--border2);transform:translateX(3px);}
+.vc-order{min-width:32px;height:32px;border-radius:8px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--soft);flex-shrink:0;font-family:'Syne',sans-serif;}
+.vc:hover .vc-order{background:var(--gold-dim);color:var(--gold);border-color:var(--gold-glow);}
+.vth{font-size:18px;width:42px;text-align:center;flex-shrink:0;}
+.vb{flex:1;min-width:0;}
+.vtitle{font-size:13px;font-weight:500;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vmeta{font-size:11px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;}
+.vsrc{display:flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:0.04em;padding:2px 8px;border-radius:50px;flex-shrink:0;white-space:nowrap;}
+.src-yt{background:rgba(255,70,70,0.12);color:#FF5555;}
+.src-np{background:var(--blue-dim);color:var(--blue);}
+.src-mit{background:var(--purple-dim);color:var(--purple);}
+.src-cc{background:var(--green-dim);color:var(--green);}
+.src-te{background:var(--orange-dim);color:var(--orange);}
+.src-ap{background:var(--purple-dim);color:var(--purple);}
+.varrow{font-size:13px;color:var(--soft);flex-shrink:0;transition:all 0.15s;}
+.vc:hover .varrow{transform:translateX(3px);color:var(--gold);}
+
+/* EXPLANATION */
+.expl-h2{font-family:'Lora',serif;font-size:20px;font-weight:500;margin-bottom:0.75rem;}
+.expl-h3{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:0.4rem;margin-top:1rem;}
+.expl-p{font-size:14px;color:#B0B4C8;line-height:1.85;margin-bottom:0.85rem;font-weight:300;}
+.expl-formula{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:0.85rem 1.1rem;margin:0.85rem 0;font-family:'Lora',serif;font-size:16px;color:var(--gold);text-align:center;}
+.expl-tip{background:var(--green-dim);border:1px solid rgba(61,214,140,0.15);border-radius:10px;padding:0.7rem 0.9rem;font-size:13px;color:var(--green);display:flex;gap:8px;margin:0.85rem 0;line-height:1.6;}
+.kps{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin:0.85rem 0;}
+.kp{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.85rem;font-size:12px;color:var(--muted);line-height:1.6;}
+.kp strong{display:block;color:var(--text);font-size:11px;font-weight:600;margin-bottom:2px;}
+
+/* QUIZ */
+.qprog{display:flex;align-items:center;gap:0.85rem;margin-bottom:1.25rem;}
+.qpb{flex:1;height:4px;background:var(--card2);border-radius:2px;overflow:hidden;}
+.qpf{height:100%;background:var(--gold);border-radius:2px;transition:width 0.4s;}
+.qpl{font-size:12px;color:var(--soft);}
+.qqc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.qqnum{font-size:10px;color:var(--soft);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.6rem;}
+.qqt{font-family:'Lora',serif;font-size:17px;line-height:1.5;margin-bottom:1.1rem;}
+.qopts{display:flex;flex-direction:column;gap:0.5rem;}
+.qopt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:9px;border:1px solid var(--border2);cursor:pointer;transition:all 0.15s;background:var(--surface);font-size:13px;color:var(--muted);}
+.qopt:hover:not(.selected):not(.correct):not(.wrong){border-color:var(--gold-glow);color:var(--text);background:var(--card2);}
+.qopt.correct{border-color:rgba(61,214,140,0.4);background:var(--green-dim);color:var(--green);}
+.qopt.wrong{border-color:rgba(245,110,110,0.4);background:var(--red-dim);color:var(--red);}
+.ol{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--card2);font-size:11px;font-weight:600;flex-shrink:0;}
+.qfb{margin-top:0.85rem;padding:0.75rem 0.9rem;border-radius:9px;font-size:13px;line-height:1.6;display:none;}
+.qfb.show{display:block;}
+.qfb.correct{background:var(--green-dim);color:var(--green);border:1px solid rgba(61,214,140,0.2);}
+.qfb.wrong{background:var(--red-dim);color:#F5A0A0;border:1px solid rgba(245,110,110,0.2);}
+.qctrl{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;}
+.qsc{font-size:12px;color:var(--soft);}
+.qnext{background:var(--gold);color:var(--bg);padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;display:none;}
+.qres{text-align:center;padding:1.75rem;}
+.re{font-size:44px;margin-bottom:0.75rem;}
+.rs{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--gold);}
+.rt{font-size:14px;color:var(--muted);margin:0.4rem 0 1.25rem;}
+.rr{background:var(--gold);color:var(--bg);padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;}
+
+/* MENTOR PAGE */
+.mentor-hero{padding:4rem 2.5rem 3rem;max-width:1100px;margin:0 auto;text-align:center;}
+.mentor-hero h1{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:1rem;}
+.mentor-hero h1 .hl-t{color:var(--teal);}
+.mentor-hero p{font-size:15px;color:var(--muted);line-height:1.75;max-width:540px;margin:0 auto 2rem;font-weight:300;}
+.mentor-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.msec{max-width:1100px;margin:0 auto;padding:0 2.5rem 4rem;}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3.5rem;}
+.bc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;transition:border-color 0.2s;}
+.bc:hover{border-color:rgba(45,212,191,0.3);}
+.bc-icon{font-size:26px;margin-bottom:0.75rem;}
+.bc-title{font-size:14px;font-weight:600;margin-bottom:0.4rem;}
+.bc-text{font-size:12px;color:var(--muted);line-height:1.7;}
+.bc-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:50px;display:inline-block;margin-top:0.65rem;}
+.tag-teal{background:var(--teal-dim);color:var(--teal);}
+.tag-gold{background:var(--gold-dim);color:var(--gold);}
+.tag-purple{background:var(--purple-dim);color:var(--purple);}
+.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3.5rem;}
+.hm-step{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:1.25rem;text-align:center;}
+.hm-num{width:34px;height:34px;border-radius:9px;background:var(--teal-dim);color:var(--teal);font-family:'Syne',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;}
+.hm-title{font-size:13px;font-weight:600;margin-bottom:0.35rem;}
+.hm-text{font-size:12px;color:var(--muted);line-height:1.65;}
+.mentor-models{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:3.5rem;}
+.mm-card{border:1px solid var(--border);border-radius:16px;padding:1.5rem;background:var(--card);}
+.mm-card.featured{border-color:rgba(45,212,191,0.35);background:var(--card2);}
+.mm-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:50px;margin-bottom:0.85rem;display:inline-block;}
+.mm-title{font-size:17px;font-weight:700;margin-bottom:0.4rem;}
+.mm-sub{font-size:13px;color:var(--muted);margin-bottom:1rem;line-height:1.6;}
+.mm-features{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.25rem;}
+.mm-feat{font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.mm-feat::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px;}
+.btn-outline-teal{background:transparent;color:var(--teal);padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid rgba(45,212,191,0.3);cursor:pointer;font-family:'IBM Plex Sans',sans-serif;}
+.faq-list{max-width:700px;margin:0 auto 3.5rem;display:flex;flex-direction:column;gap:0.65rem;}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.faq-q{padding:1rem 1.25rem;font-size:14px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq-q::after{content:'+';font-size:18px;color:var(--teal);transition:transform 0.2s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.25rem 1rem;font-size:13px;color:var(--muted);line-height:1.75;}
+.faq-item.open .faq-a{display:block;}
+.apply-section{background:var(--surface);border-top:1px solid var(--border);padding:4rem 2.5rem;}
+.apply-inner{max-width:580px;margin:0 auto;text-align:center;}
+.apply-form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;margin-top:1.75rem;text-align:left;}
+.form-row{margin-bottom:1rem;}
+.form-label{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:0.4rem;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:14px;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:border-color 0.15s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(45,212,191,0.4);}
+.form-textarea{min-height:80px;resize:vertical;}
+.form-select option{background:var(--surface);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-submit{width:100%;margin-top:0.5rem;}
+.form-success{display:none;text-align:center;padding:1.5rem;}
+.fs-icon{font-size:40px;margin-bottom:0.75rem;}
+.fs-text{font-size:15px;color:var(--green);font-weight:500;}
+
+/* ABOUT */
+.abw{max-width:740px;margin:0 auto;padding:2.5rem;}
+.abh1{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;margin-bottom:0.85rem;}
+.abl{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:2rem;}
+.abs{margin-bottom:2rem;}
+.abh2{font-family:'Lora',serif;font-size:19px;margin-bottom:0.75rem;}
+.abp{font-size:13px;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:0.85rem;}
+.srcl{display:flex;flex-direction:column;gap:0.4rem;margin-top:0.85rem;}
+.srci{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--card);border-radius:9px;border:1px solid var(--border);font-size:13px;}
+.sdi{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+@media(max-width:1000px){.sg{grid-template-columns:repeat(2,1fr);}.tl{grid-template-columns:1fr;}.tsb{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}.benefits-grid,.hm-grid{grid-template-columns:1fr 1fr;}.mentor-models,.prob-grid,.form-grid{grid-template-columns:1fr;}.kps{grid-template-columns:1fr;}}
+@media(max-width:600px){.sg{grid-template-columns:1fr;}.how-strip{flex-direction:column;}.hs{border-right:none;border-bottom:1px solid var(--border);}.hs:last-child{border-bottom:none;}.ns input{width:120px;}.nav-mentor-btn,.tbadge{display:none;}.benefits-grid,.hm-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">Learn<span>Path</span></div>
+  <div class="nav-mid">
+    <button class="nb active" onclick="showPage('home')">Learn</button>
+    <button class="nb" onclick="showPage('problem')">Our Mission</button>
+    <button class="nb" onclick="showPage('mentor')">Teach Here</button>
+    <button class="nb" onclick="showPage('about')">About</button>
+  </div>
+  <div class="nav-right">
+    <div class="ns">
+      <svg width="13" height="13" fill="none" stroke="#7A7F96" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search topics…" id="search-input" oninput="handleSearch(this.value)">
+    </div>
+    <div class="tbadge" id="total-badge">…</div>
+    <button class="nav-mentor-btn" onclick="showPage('mentor')">Teach on LearnPath</button>
+  </div>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hbadge">Class 9 → College & AP Courses · Videos in Curriculum Order · Free Forever</div>
+    <h1>Study from <span class="hl">start to finish</span> —<br>no searching, just learning.</h1>
+    <p class="hero-sub">Every topic has its videos arranged in order — like a full course. Watch on YouTube or MIT. Come back here for notes and quizzes.</p>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="document.getElementById('sg-main').scrollIntoView({behavior:'smooth'})">Browse All Subjects</button>
+      <button class="btn-ghost" onclick="showPage('problem')">Why we exist →</button>
+    </div>
+    <div class="how-strip">
+      <div class="hs"><span class="hs-icon">🎯</span><div class="hs-t">Pick a topic</div><div class="hs-d">Subject + level</div></div>
+      <div class="hs"><span class="hs-icon">▶️</span><div class="hs-t">Videos in order</div><div class="hs-d">Lesson 1 → 2 → 3, no guessing</div></div>
+      <div class="hs"><span class="hs-icon">📝</span><div class="hs-t">Read our notes</div><div class="hs-d">Written explanations here</div></div>
+      <div class="hs"><span class="hs-icon">🧠</span><div class="hs-t">Take the quiz</div><div class="hs-d">Instant feedback here</div></div>
+    </div>
+    <div class="level-filter">
+      <button class="lf-btn active" onclick="filterLevel('all',this)">All Levels</button>
+      <button class="lf-btn" onclick="filterLevel('9-10',this)">Class 9–10</button>
+      <button class="lf-btn" onclick="filterLevel('11-12',this)">Class 11–12</button>
+      <button class="lf-btn" onclick="filterLevel('college',this)">College (Yr 1–3)</button>
+      <button class="lf-btn" onclick="filterLevel('ap',this)">AP Courses</button>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="sh"><div class="sl" id="sg-main">All Subjects</div><span style="font-size:12px;color:var(--soft)" id="scl"></span></div>
+    <div class="sg" id="subjects-grid"></div>
+  </div>
+</div>
+
+<!-- ════ PROBLEM ════ -->
+<div class="page" id="page-problem">
+  <div class="prob-wrap">
+    <div class="sec-tag">Our Mission</div>
+    <h2 class="sec-h2" style="max-width:620px">The problem with education — and how we're fixing it</h2>
+    <p style="font-size:14px;color:var(--muted);max-width:560px;line-height:1.75;font-weight:300;margin-bottom:0.5rem;">Millions of students have the ability but not access to well-organised, free learning materials. LearnPath exists to change that — without charging anyone.</p>
+    <div class="prob-grid">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--red)">⚠ Problems we identified</div>
+        <div class="pp"><div class="pp-icon">💸</div><div><div class="pp-title">Quality education is expensive</div><div class="pp-text">Top coaching centres charge large fees many families cannot afford, creating an unequal playing field between students.</div></div></div>
+        <div class="pp"><div class="pp-icon">📡</div><div><div class="pp-title">Great free videos exist but are hard to find</div><div class="pp-text">Thousands of brilliant free lectures from MIT, Khan Academy, and YouTube creators exist — but students don't know what to watch or in what order.</div></div></div>
+        <div class="pp"><div class="pp-icon">🔀</div><div><div class="pp-title">Random video discovery wastes time</div><div class="pp-text">Searching "calculus" on YouTube returns hundreds of videos with no clear sequence. Students waste hours finding what to watch next.</div></div></div>
+        <div class="pp"><div class="pp-icon">📝</div><div><div class="pp-title">Videos alone don't build retention</div><div class="pp-text">Watching passively isn't enough. Without structured notes to review and quizzes to test yourself, retention is poor.</div></div></div>
+        <div class="pp"><div class="pp-icon">👩‍🏫</div><div><div class="pp-title">Experienced educators have no outlet</div><div class="pp-text">Many retired teachers and working professionals want to contribute to education but have no organised platform to do so.</div></div></div>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--green)">✅ How LearnPath solves it</div>
+        <div class="sf"><div class="sf-num">1</div><div class="sf-text"><strong>Videos in curriculum order.</strong> Every topic's videos are arranged from Lesson 1 onwards — like a full course. No searching, just press next.</div></div>
+        <div class="sf"><div class="sf-num">2</div><div class="sf-text"><strong>We link, we don't host.</strong> Videos live on YouTube/MIT/NPTEL — we link directly. No copyright issues, no hosting costs.</div></div>
+        <div class="sf"><div class="sf-num">3</div><div class="sf-text"><strong>Original notes and quizzes here.</strong> Written explanations, formulas, and self-test quizzes are authored by our contributors and only available on this site.</div></div>
+        <div class="sf"><div class="sf-num">4</div><div class="sf-text"><strong>Open to mentor contributions.</strong> Teachers and professionals can submit notes and curate playlists, building their own profile in the process.</div></div>
+        <div class="sf"><div class="sf-num">5</div><div class="sf-text"><strong>Free, always.</strong> No ads, no subscriptions. Sustained by voluntary contributions and grants. No student pays to access anything.</div></div>
+        <div style="margin-top:1.25rem;padding:1rem;background:var(--gold-dim);border:1px solid var(--gold-glow);border-radius:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--gold);margin-bottom:0.4rem">The result</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7">A student anywhere gets the same organised, sequenced, tested learning resources as someone in a well-funded school — for free, without a single teacher being replaced.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;text-align:center;padding:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:18px;">
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:0.75rem">Join the effort</div>
+      <p style="font-size:13px;color:var(--muted);max-width:420px;margin:0 auto 1.5rem;line-height:1.7">You can contribute as a learner, a mentor, or by spreading the word. No payment required from anyone.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="showPage('home')">Start Learning Free</button>
+        <button class="btn-teal" onclick="showPage('mentor')">Contribute as a Mentor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MENTOR ════ -->
+<div class="page" id="page-mentor">
+  <div class="mentor-hero">
+    <div class="hbadge" style="background:var(--teal-dim);border-color:rgba(45,212,191,0.25);color:var(--teal)">For Teachers · Professors · Professionals · Enthusiasts</div>
+    <h1>Share what you know.<br><span class="hl-t">Help students who need it.</span></h1>
+    <p>LearnPath's contributor program lets educators write original notes, organise video playlists in curriculum order, and build a public profile — contributing to free education while growing their own credibility.</p>
+    <div class="mentor-cta">
+      <button class="btn-teal" onclick="document.getElementById('apply-anchor').scrollIntoView({behavior:'smooth'})">Apply to Contribute</button>
+      <button class="btn-ghost" onclick="document.getElementById('mentor-benefits').scrollIntoView({behavior:'smooth'})">What's involved ↓</button>
+    </div>
+  </div>
+
+  <div class="msec" id="mentor-benefits">
+    <div class="sec-tag">What contributors get</div>
+    <div class="sec-h2" style="margin-bottom:1.5rem">Why mentor on LearnPath</div>
+    <div class="benefits-grid">
+      <div class="bc"><div class="bc-icon">🌍</div><div class="bc-title">Your notes reach many students</div><div class="bc-text">Anything you contribute is immediately accessible to students using the platform — no marketing needed on your part. Your knowledge goes directly where it's needed.</div><div class="bc-tag tag-teal">Instant reach</div></div>
+      <div class="bc"><div class="bc-icon">🏅</div><div class="bc-title">Verified contributor profile</div><div class="bc-text">Every approved contributor gets a public profile listing their expertise and contributions. This is a genuine, verifiable record useful for CVs, LinkedIn, and professional applications.</div><div class="bc-tag tag-gold">Public credibility</div></div>
+      <div class="bc"><div class="bc-icon">📊</div><div class="bc-title">See your real impact</div><div class="bc-text">A contributor dashboard shows how many students have read your notes and completed your quizzes. You'll know exactly which concepts students struggle with most.</div><div class="bc-tag tag-purple">Impact data</div></div>
+      <div class="bc"><div class="bc-icon">🤝</div><div class="bc-title">A community of educators</div><div class="bc-text">Join a network of teachers, alumni, and professionals who review each other's notes, collaborate on curriculum, and improve content together.</div><div class="bc-tag tag-teal">Community</div></div>
+      <div class="bc"><div class="bc-icon">🎓</div><div class="bc-title">Certified Contributor credential</div><div class="bc-text">After contributing five or more approved lessons, you receive a LearnPath Certified Contributor certificate — verifiable online and shareable on LinkedIn.</div><div class="bc-tag tag-gold">Certification</div></div>
+      <div class="bc"><div class="bc-icon">🗂️</div><div class="bc-title">Curate video playlists in order</div><div class="bc-text">One of our most needed contributions: if you know a subject well, help us sequence the best free videos into proper lesson order (Lesson 1, 2, 3…) so students can study continuously.</div><div class="bc-tag tag-purple">Curation</div></div>
+    </div>
+
+    <div class="sec-tag">How it works</div>
+    <div class="sec-h2" style="margin-bottom:1.5rem">4 steps to start contributing</div>
+    <div class="hm-grid">
+      <div class="hm-step"><div class="hm-num">1</div><div class="hm-title">Apply and verify</div><div class="hm-text">Fill the form below. We verify your background through qualifications or a short subject test. Response within a few days.</div></div>
+      <div class="hm-step"><div class="hm-num">2</div><div class="hm-title">Choose a topic gap</div><div class="hm-text">Pick a topic that needs better notes or a better video sequence. Our editorial team will guide you on what's most needed.</div></div>
+      <div class="hm-step"><div class="hm-num">3</div><div class="hm-title">Write or curate</div><div class="hm-text">Write original notes and quizzes, or sequence existing free videos into a proper learning order. Our team reviews and publishes.</div></div>
+      <div class="hm-step"><div class="hm-num">4</div><div class="hm-title">Track your impact</div><div class="hm-text">See your contribution in the dashboard. Collect your Certified Contributor certificate after five approved lessons.</div></div>
+    </div>
+
+    <div class="sec-tag">Contribution types</div>
+    <div class="sec-h2" style="margin-bottom:1.5rem">Two ways to contribute</div>
+    <div class="mentor-models">
+      <div class="mm-card featured">
+        <div class="mm-badge" style="background:var(--teal-dim);color:var(--teal)">Content Contributor</div>
+        <div class="mm-title">Notes & Quizzes</div>
+        <div class="mm-sub">Write original written explanations and quiz questions for a topic you know well.</div>
+        <div class="mm-features">
+          <div class="mm-feat">Original written notes on any topic (Class 9 to College)</div>
+          <div class="mm-feat">Quiz questions with explanations (4+ per topic)</div>
+          <div class="mm-feat">Your name credited on every lesson you author</div>
+          <div class="mm-feat">Public contributor profile page</div>
+          <div class="mm-feat">Certified Contributor certificate (after 5 lessons)</div>
+          <div class="mm-feat">Peer review from our editorial team</div>
+        </div>
+        <button class="btn-teal" onclick="document.getElementById('apply-anchor').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+      </div>
+      <div class="mm-card">
+        <div class="mm-badge" style="background:var(--gold-dim);color:var(--gold)">Playlist Curator</div>
+        <div class="mm-title">Video Sequencing</div>
+        <div class="mm-sub">Organise the best free videos on a topic into a proper lesson order (Lesson 1, 2, 3…) so students don't have to search.</div>
+        <div class="mm-features">
+          <div class="mm-feat">Research and sequence the best free videos for a topic</div>
+          <div class="mm-feat">Provide lesson titles and brief descriptions for each</div>
+          <div class="mm-feat">Cover one topic area per submission</div>
+          <div class="mm-feat">Your name credited as curator</div>
+          <div class="mm-feat">Counts toward Certified Contributor status</div>
+          <div class="mm-feat">No prior teaching experience required</div>
+        </div>
+        <button class="btn-outline-teal" onclick="document.getElementById('apply-anchor').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+      </div>
+    </div>
+
+    <div class="sec-tag">Common questions</div>
+    <div class="faq-list">
+      <div class="faq-item open"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do I need to be a professional teacher?</div><div class="faq-a">No. We welcome anyone with genuine subject expertise — engineers, doctors, researchers, working professionals, or students who have mastered a topic. We verify through a short qualification review or subject test.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much time does it take?</div><div class="faq-a">Writing one lesson (notes + quiz) takes roughly 2–4 hours. Curating a video playlist takes 1–3 hours depending on the subject. There is no minimum commitment after approval — you contribute as and when you can.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Who owns the content I create?</div><div class="faq-a">You do. You grant LearnPath a non-exclusive Creative Commons licence to publish your notes on the platform. You can publish the same content elsewhere. You can withdraw it at any time with reasonable notice.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I contribute in Tamil, Hindi or another regional language?</div><div class="faq-a">Yes — and we particularly need regional language contributors. We currently support English, Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Odia, and Urdu.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can a school or institution contribute collectively?</div><div class="faq-a">Yes. We welcome institutional contributors — schools, colleges, and educational NGOs can onboard multiple contributors under a shared institutional profile. Contact us to discuss how that would work for your organisation.</div></div>
+    </div>
+  </div>
+
+  <div class="apply-section" id="apply-anchor">
+    <div class="apply-inner">
+      <div class="sec-tag">Apply Now</div>
+      <div class="sec-h2" style="color:var(--text)">Become a LearnPath Contributor</div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0.5rem">Takes 3 minutes. We review all applications.</p>
+      <div class="apply-form" id="apply-form">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">Full name *</label><input class="form-input" id="f-name" type="text" placeholder="Your name"></div>
+          <div class="form-row"><label class="form-label">Email *</label><input class="form-input" id="f-email" type="email" placeholder="you@example.com"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">Subject area *</label>
+            <select class="form-select" id="f-subject">
+              <option value="">Select subject…</option>
+              <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+              <option>Biology</option><option>Computer Science</option><option>Economics</option>
+              <option>History</option><option>English</option><option>Geography</option>
+              <option>Political Science</option><option>AP Calculus</option><option>AP Physics</option>
+              <option>AP Chemistry</option><option>AP Biology</option><option>AP Computer Science</option>
+              <option>AP Economics</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-row"><label class="form-label">Contribution type *</label>
+            <select class="form-select" id="f-type">
+              <option value="">Select…</option>
+              <option>Content Contributor (notes + quizzes)</option>
+              <option>Playlist Curator (video sequencing)</option>
+              <option>Both</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row"><label class="form-label">Your background and why you want to contribute *</label><textarea class="form-textarea" id="f-bio" placeholder="e.g. Retired physics teacher, 20 years experience. Want to write notes for Class 11 mechanics and help sequence the MIT OCW videos into a proper order for Indian students."></textarea></div>
+        <button class="btn-teal form-submit" onclick="submitForm()">Submit Application →</button>
+        <p style="font-size:11px;color:var(--soft);margin-top:0.75rem;text-align:center">No spam. We respond to every application.</p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="fs-icon">✅</div>
+        <div class="fs-text">Application received! We'll be in touch soon.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SUBJECT ════ -->
+<div class="page" id="page-subject">
+  <div class="subj-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div class="spt" id="spt"></div>
+    <div class="spd" id="spd"></div>
+  </div>
+  <div class="tl">
+    <div class="tsb"><div class="sbl">Topics</div><div id="topics-list"></div></div>
+    <div class="lp" id="lesson-panel"></div>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<div class="page" id="page-about">
+  <div class="abw">
+    <div class="abh1">How LearnPath Works</div>
+    <p class="abl">A free learning navigator. We curate and sequence the best free videos on the internet into proper lesson order, then add original notes and quizzes that only live here.</p>
+    <div class="abs"><h2 class="abh2">The model</h2>
+      <p class="abp">Videos open on the original platform (YouTube, MIT OCW, NPTEL) — we only link, never host. Our written notes and quizzes are original works by our contributors under Creative Commons.</p>
+      <p class="abp">Linking to publicly available content is legal. We are a directory that organises and sequences what already exists freely, then adds our own original layer on top.</p>
+    </div>
+    <div class="abs"><h2 class="abh2">Sources we link to</h2>
+      <div class="srcl">
+        <div class="srci"><div class="sdi" style="background:#FF5555"></div><strong>YouTube</strong> — Khan Academy, 3Blue1Brown, CrashCourse, Organic Chemistry Tutor, Veritasium, Physics Wallah, freeCodeCamp, Professor Leonard</div>
+        <div class="srci"><div class="sdi" style="background:var(--purple)"></div><strong>MIT OpenCourseWare</strong> — Full university lectures, open access</div>
+        <div class="srci"><div class="sdi" style="background:var(--blue)"></div><strong>NPTEL</strong> — IIT & IISc professors</div>
+        <div class="srci"><div class="sdi" style="background:var(--green)"></div><strong>CrashCourse</strong> — Animated explainer series</div>
+        <div class="srci"><div class="sdi" style="background:var(--orange)"></div><strong>Ted-Ed</strong> — Short animated lessons</div>
+        <div class="srci"><div class="sdi" style="background:var(--purple)"></div><strong>AP Classroom / College Board linked resources</strong> — AP exam preparation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     DATA — ORDERED VIDEO SEQUENCES
+════════════════════════════════════ -->
+<script>
+// Every topic's videos array is in CURRICULUM ORDER: Lesson 1, 2, 3...
+// Students can watch top to bottom without searching.
+
+const SUBJECTS = [
+
+// ── MATHEMATICS ──────────────────────────────────────────────────────
+{id:'math',name:'Mathematics',icon:'∑',color:'var(--gold)',bg:'var(--gold-dim)',ac:'#F5C842',
+ desc:'Algebra · Geometry · Trigonometry · Calculus · Linear Algebra',levels:['9-10','11-12','college'],
+ topicList:[
+  {id:'algebra',name:'Algebra — Foundation',level:'9-10',
+   videos:[
+    {n:1,t:'What Is Algebra? (Start Here)',ch:'Math Antics',dur:'8:49',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=NybHckSEQBI'},
+    {n:2,t:'Variables and Expressions',ch:'Khan Academy',dur:'7:22',src:'YouTube',sc:'src-yt',em:'✏️',url:'https://www.youtube.com/watch?v=MlZCQuL1uKM'},
+    {n:3,t:'Solving One-Step Equations',ch:'Math Antics',dur:'9:11',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=l3XzepN03KQ'},
+    {n:4,t:'Solving Two-Step Equations',ch:'Math Antics',dur:'10:30',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=tuVd355R-OQ'},
+    {n:5,t:'Linear Equations and Word Problems',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'📝',url:'https://www.youtube.com/watch?v=YNH41dB2KA0'},
+    {n:6,t:'Linear Inequalities',ch:'Khan Academy',dur:'9:17',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=VgDe_D8ojxw'},
+    {n:7,t:'Systems of Equations — Introduction',ch:'Math Antics',dur:'11:30',src:'YouTube',sc:'src-yt',em:'🔀',url:'https://www.youtube.com/watch?v=ova8GSmPV4o'},
+    {n:8,t:'Factoring Polynomials — Part 1',ch:'The Organic Chemistry Tutor',dur:'24:36',src:'YouTube',sc:'src-yt',em:'🔢',url:'https://www.youtube.com/watch?v=U6FndtdgpcA'},
+    {n:9,t:'Quadratic Equations — Part 1: Factoring',ch:'The Organic Chemistry Tutor',dur:'20:00',src:'YouTube',sc:'src-yt',em:'📉',url:'https://www.youtube.com/watch?v=IlNAJl36-10'},
+    {n:10,t:'Quadratic Equations — Part 2: Quadratic Formula',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=i7idZfS8t8w'},
+    {n:11,t:'Polynomials — CBSE Class 9 Full',ch:'Physics Wallah',dur:'38:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=AOqMVxYQiNQ'},
+   ],
+   expl:{title:'Algebra — Foundation',body:[
+    {type:'p',text:'Algebra is the language of mathematics. It uses letters (variables) to represent unknown values, letting us write rules that work for any number.'},
+    {type:'h3',text:'The balance rule'},
+    {type:'formula',text:'Whatever you do to one side of = , do to the other side'},
+    {type:'p',text:'To isolate x in 3x + 5 = 14: subtract 5 from both sides → 3x = 9, then divide both sides by 3 → x = 3.'},
+    {type:'tip',text:'💡 Always check your answer by substituting back into the original equation.'},
+    {type:'keypoints',items:[
+     {title:'Variable',text:'Letter representing an unknown (x, y, n)'},
+     {title:'Coefficient',text:'Number multiplying variable (3 in 3x)'},
+     {title:'Expression',text:'Terms combined with no = sign (3x + 5)'},
+     {title:'Equation',text:'Two expressions set equal (3x + 5 = 14)'},
+    ]},
+   ]},
+   quiz:[
+    {q:'Solve: 3x + 5 = 14',opts:['x = 2','x = 3','x = 4','x = 5'],ans:1,exp:'Subtract 5: 3x = 9. Divide by 3: x = 3.'},
+    {q:'Solve: 2x − 7 = 11',opts:['x = 7','x = 8','x = 9','x = 10'],ans:2,exp:'Add 7: 2x = 18. Divide by 2: x = 9.'},
+    {q:'What is the degree of 5x³ − 2x + 7?',opts:['1','2','3','5'],ans:2,exp:'Degree = highest power of variable = 3.'},
+    {q:'Which is an equation (not just an expression)?',opts:['4x + 2','3y − 1','x² + 5','2x + 3 = 9'],ans:3,exp:'An equation has an = sign. Only "2x + 3 = 9" qualifies.'},
+   ]},
+
+  {id:'geometry',name:'Geometry — Core Concepts',level:'9-10',
+   videos:[
+    {n:1,t:'Intro to Geometry: Points, Lines, Planes',ch:'Math Antics',dur:'9:45',src:'YouTube',sc:'src-yt',em:'📌',url:'https://www.youtube.com/watch?v=302eJ3TzJQU'},
+    {n:2,t:'Angles — Types and Measurement',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=5GqhFRTN5PA'},
+    {n:3,t:'Triangles — Classification and Properties',ch:'Math Antics',dur:'10:22',src:'YouTube',sc:'src-yt',em:'🔺',url:'https://www.youtube.com/watch?v=ORyjiRxvGEg'},
+    {n:4,t:'Pythagorean Theorem',ch:'Khan Academy',dur:'14:26',src:'YouTube',sc:'src-yt',em:'📏',url:'https://www.youtube.com/watch?v=AA6RfgP-AHU'},
+    {n:5,t:'Congruence and Similarity',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🔁',url:'https://www.youtube.com/watch?v=7EA2OmxvyFk'},
+    {n:6,t:'Area and Perimeter of Polygons',ch:'Math Antics',dur:'10:04',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=AAB0WhqHMpg'},
+    {n:7,t:'Circles — Radius, Diameter, Circumference',ch:'Math Antics',dur:'8:30',src:'YouTube',sc:'src-yt',em:'⭕',url:'https://www.youtube.com/watch?v=cEvgcoyZvB4'},
+    {n:8,t:'Surface Area and Volume — 3D Shapes',ch:'The Organic Chemistry Tutor',dur:'26:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=KbAEjU8y690'},
+    {n:9,t:'Coordinate Geometry — Distance and Midpoint',ch:'Vedantu',dur:'42:00',src:'YouTube',sc:'src-yt',em:'🗺️',url:'https://www.youtube.com/watch?v=Hpom8GssAR8'},
+    {n:10,t:'Lines and Angles — CBSE Class 9',ch:'Physics Wallah',dur:'35:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=RNpZZ6-KH6A'},
+   ],
+   expl:{title:'Geometry — Core Concepts',body:[
+    {type:'p',text:'Geometry is the study of shapes, sizes, and space. Master these core formulas first.'},
+    {type:'formula',text:'Rectangle: A = l × w'},
+    {type:'formula',text:'Triangle: A = ½ × b × h'},
+    {type:'formula',text:'Circle: A = πr² | Circumference = 2πr'},
+    {type:'formula',text:'Pythagorean Theorem: a² + b² = c²'},
+    {type:'tip',text:'💡 The interior angles of ANY triangle always add up to exactly 180°.'},
+    {type:'keypoints',items:[
+     {title:'Acute angle',text:'Less than 90°'},
+     {title:'Right angle',text:'Exactly 90°'},
+     {title:'Obtuse angle',text:'Between 90° and 180°'},
+     {title:'Supplementary',text:'Two angles that sum to 180°'},
+    ]},
+   ]},
+   quiz:[
+    {q:'Area of rectangle: l=8, w=5?',opts:['13','26','40','45'],ans:2,exp:'A = 8 × 5 = 40 sq units.'},
+    {q:'Right triangle: legs 3 and 4. Hypotenuse?',opts:['5','6','7','8'],ans:0,exp:'3² + 4² = 9 + 16 = 25. √25 = 5.'},
+    {q:'Sum of interior angles of a triangle?',opts:['90°','180°','270°','360°'],ans:1,exp:'Always 180° for any triangle.'},
+    {q:'Circumference of circle with r=7? (π≈3.14)',opts:['43.96','44.96','49.96','21.98'],ans:0,exp:'C = 2πr = 2 × 3.14 × 7 = 43.96.'},
+   ]},
+
+  {id:'trigonometry',name:'Trigonometry',level:'11-12',
+   videos:[
+    {n:1,t:'What Is Trigonometry? (Intro)',ch:'CrashCourse',dur:'11:43',src:'CrashCourse',sc:'src-cc',em:'🔺',url:'https://www.youtube.com/watch?v=PUB0TaZ7bhA'},
+    {n:2,t:'SOH-CAH-TOA Explained',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=F21S9Wpi0y8'},
+    {n:3,t:'Trig Ratios — sin, cos, tan on a Calculator',ch:'The Organic Chemistry Tutor',dur:'15:00',src:'YouTube',sc:'src-yt',em:'🔢',url:'https://www.youtube.com/watch?v=3GNaJ67RnXI'},
+    {n:4,t:'Angles in Standard Position and the Unit Circle',ch:'The Organic Chemistry Tutor',dur:'20:00',src:'YouTube',sc:'src-yt',em:'⭕',url:'https://www.youtube.com/watch?v=9x7rnv4CQBU'},
+    {n:5,t:'Graphs of sin and cos',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'〰️',url:'https://www.youtube.com/watch?v=gZkP7nfDkEM'},
+    {n:6,t:'Inverse Trig Functions (arcsin, arccos, arctan)',ch:'The Organic Chemistry Tutor',dur:'29:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=2zIjZ-7vB2c'},
+    {n:7,t:'Pythagorean and Other Trig Identities',ch:'Professor Leonard',dur:'48:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=kpPRN7ZfS08'},
+    {n:8,t:'Sine Rule and Cosine Rule',ch:'The Organic Chemistry Tutor',dur:'22:00',src:'YouTube',sc:'src-yt',em:'📏',url:'https://www.youtube.com/watch?v=0m_MUX7vQbI'},
+    {n:9,t:'Heights and Distances — Applications',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🗼',url:'https://www.youtube.com/watch?v=7KROI0FSNZ0'},
+    {n:10,t:'Trigonometry — CBSE Class 11 Full',ch:'Physics Wallah',dur:'55:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=Miz-PmEpMdA'},
+   ],
+   expl:{title:'Trigonometry',body:[
+    {type:'p',text:'Trigonometry studies the relationship between angles and sides of triangles. It is essential for physics, engineering, and computer graphics.'},
+    {type:'formula',text:'sin θ = Opposite / Hypotenuse'},
+    {type:'formula',text:'cos θ = Adjacent / Hypotenuse'},
+    {type:'formula',text:'tan θ = Opposite / Adjacent'},
+    {type:'tip',text:'💡 Memory trick: SOH-CAH-TOA. Write it on your hand for exams.'},
+    {type:'keypoints',items:[
+     {title:'sin 0°',text:'= 0 | sin 30° = ½ | sin 90° = 1'},
+     {title:'cos 0°',text:'= 1 | cos 60° = ½ | cos 90° = 0'},
+     {title:'tan 45°',text:'= 1 | tan 0° = 0'},
+     {title:'Key identity',text:'sin²θ + cos²θ = 1 always'},
+    ]},
+   ]},
+   quiz:[
+    {q:'sin 90° = ?',opts:['0','0.5','1','√2'],ans:2,exp:'sin 90° = 1. The sine function reaches its maximum at 90°.'},
+    {q:'tan θ = ?',opts:['Opp/Hyp','Adj/Hyp','Opp/Adj','Hyp/Opp'],ans:2,exp:'tan = Opposite ÷ Adjacent (TOA in SOH-CAH-TOA).'},
+    {q:'Which identity always holds?',opts:['sin²θ+tan²θ=1','sin²θ+cos²θ=1','cos²θ+tan²θ=1','sin²θ−cos²θ=1'],ans:1,exp:'sin²θ + cos²θ = 1 is the fundamental Pythagorean trig identity.'},
+   ]},
+
+  {id:'calculus',name:'Calculus — Differential & Integral',level:'11-12',
+   videos:[
+    {n:1,t:'The Essence of Calculus (Why it Exists)',ch:'3Blue1Brown',dur:'17:04',src:'YouTube',sc:'src-yt',em:'🔵',url:'https://www.youtube.com/watch?v=WUvTyaaNkzM'},
+    {n:2,t:'Limits — Introduction and Intuition',ch:'Professor Leonard',dur:'52:00',src:'YouTube',sc:'src-yt',em:'📉',url:'https://www.youtube.com/watch?v=54_XRjHhZzI'},
+    {n:3,t:'Derivatives — What They Mean',ch:'3Blue1Brown',dur:'12:42',src:'YouTube',sc:'src-yt',em:'📈',url:'https://www.youtube.com/watch?v=9vKqVkMQHKk'},
+    {n:4,t:'Power Rule, Product Rule, Quotient Rule',ch:'The Organic Chemistry Tutor',dur:'35:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=5yfh5cf4-0o'},
+    {n:5,t:'Chain Rule — Step by Step',ch:'3Blue1Brown',dur:'16:52',src:'YouTube',sc:'src-yt',em:'⛓️',url:'https://www.youtube.com/watch?v=YG15m2VwSjA'},
+    {n:6,t:'Applications of Derivatives — Maxima, Minima',ch:'Khan Academy',dur:'18:00',src:'YouTube',sc:'src-yt',em:'🏔️',url:'https://www.youtube.com/watch?v=q234gQCn-dE'},
+    {n:7,t:'Integration — What It Means',ch:'3Blue1Brown',dur:'15:00',src:'YouTube',sc:'src-yt',em:'∫',url:'https://www.youtube.com/watch?v=rfG8ce4nNh0'},
+    {n:8,t:'Integration Rules and Techniques',ch:'The Organic Chemistry Tutor',dur:'38:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=rCWOdfQ3cwQ'},
+    {n:9,t:'Definite Integrals and Area Under the Curve',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=0RdI3-8G4Fs'},
+    {n:10,t:'Fundamental Theorem of Calculus',ch:'CrashCourse',dur:'10:00',src:'CrashCourse',sc:'src-cc',em:'⚡',url:'https://www.youtube.com/watch?v=oHg5SJYRHA0'},
+    {n:11,t:'Differential Equations — Introduction',ch:'3Blue1Brown',dur:'16:30',src:'YouTube',sc:'src-yt',em:'🌊',url:'https://www.youtube.com/watch?v=p_di4Zn4wz4'},
+    {n:12,t:'Calculus Class 12 CBSE — Full Revision',ch:'Physics Wallah',dur:'60:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=Gs2CzPsGasc'},
+    {n:13,t:'MIT 18.01 Lecture 1 — Derivatives',ch:'MIT OCW',dur:'51:00',src:'MIT OCW',sc:'src-mit',em:'🏫',url:'https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/'},
+   ],
+   expl:{title:'Calculus',body:[
+    {type:'p',text:'Calculus studies change (differential calculus) and accumulation (integral calculus). It underpins all of physics, engineering, and economics.'},
+    {type:'formula',text:'d/dx(xⁿ) = n·xⁿ⁻¹ (Power Rule)'},
+    {type:'formula',text:'∫xⁿ dx = xⁿ⁺¹/(n+1) + C (integral power rule)'},
+    {type:'tip',text:'💡 Derivative of position = velocity. Derivative of velocity = acceleration. This is how all of classical physics works.'},
+    {type:'keypoints',items:[
+     {title:'Limit',text:'Value a function approaches as input nears a point'},
+     {title:'Derivative',text:'Instantaneous rate of change (slope of tangent line)'},
+     {title:'Integral',text:'Area under curve / total accumulation'},
+     {title:'FTC',text:'Differentiation and integration are inverse operations'},
+    ]},
+   ]},
+   quiz:[
+    {q:'d/dx(x⁴) = ?',opts:['4x³','x³','4x','3x³'],ans:0,exp:'Power rule: bring down exponent, reduce by 1. d/dx(x⁴) = 4x³.'},
+    {q:'The derivative of a constant is?',opts:['1','The constant','0','Undefined'],ans:2,exp:'d/dx(c) = 0 for any constant. Constants do not change.'},
+    {q:'A definite integral gives the ___.',opts:['Slope at a point','Rate of change','Area under curve','Maximum value'],ans:2,exp:'A definite integral computes the area between the curve and the x-axis over an interval.'},
+   ]},
+
+  {id:'linearalgebra',name:'Linear Algebra',level:'college',
+   videos:[
+    {n:1,t:'Vectors — What They Are',ch:'3Blue1Brown',dur:'9:52',src:'YouTube',sc:'src-yt',em:'↗️',url:'https://www.youtube.com/watch?v=fNk_zzaMoSs'},
+    {n:2,t:'Linear Combinations, Span, Basis',ch:'3Blue1Brown',dur:'9:59',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=k7RM-ot2NWY'},
+    {n:3,t:'Matrices as Linear Transformations',ch:'3Blue1Brown',dur:'10:23',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=kYB8IZa5AuE'},
+    {n:4,t:'Matrix Multiplication',ch:'3Blue1Brown',dur:'10:04',src:'YouTube',sc:'src-yt',em:'✖️',url:'https://www.youtube.com/watch?v=XkY2DOUCWMU'},
+    {n:5,t:'The Determinant',ch:'3Blue1Brown',dur:'10:39',src:'YouTube',sc:'src-yt',em:'🔲',url:'https://www.youtube.com/watch?v=Ip3X9LOh2dk'},
+    {n:6,t:'Inverse Matrices and Gaussian Elimination',ch:'Professor Leonard',dur:'58:00',src:'YouTube',sc:'src-yt',em:'↩️',url:'https://www.youtube.com/watch?v=AqnwfQqWmpA'},
+    {n:7,t:'Dot Products and Cross Products',ch:'3Blue1Brown',dur:'9:09',src:'YouTube',sc:'src-yt',em:'•',url:'https://www.youtube.com/watch?v=LyGKycYT2v0'},
+    {n:8,t:'Eigenvalues and Eigenvectors',ch:'3Blue1Brown',dur:'14:06',src:'YouTube',sc:'src-yt',em:'λ',url:'https://www.youtube.com/watch?v=PFDu9oVAE-g'},
+    {n:9,t:'MIT 18.06 Lecture 1 — Introduction',ch:'MIT OCW',dur:'39:00',src:'MIT OCW',sc:'src-mit',em:'🏫',url:'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/'},
+   ],
+   expl:{title:'Linear Algebra',body:[
+    {type:'p',text:'Linear algebra is the foundation of machine learning, computer graphics, physics simulations, and data science.'},
+    {type:'formula',text:'Ax = b (system of linear equations in matrix form)'},
+    {type:'formula',text:'det([[a,b],[c,d]]) = ad − bc'},
+    {type:'tip',text:'💡 A matrix represents a linear transformation — it rotates, scales, or skews space.'},
+    {type:'keypoints',items:[
+     {title:'Vector',text:'Magnitude and direction in n-dimensional space'},
+     {title:'Matrix',text:'Rectangular array encoding a transformation'},
+     {title:'Eigenvalue λ',text:'Scalar where Av = λv'},
+     {title:'Rank',text:'Number of independent dimensions in output'},
+    ]},
+   ]},
+   quiz:[
+    {q:'det of [[3,1],[2,4]] = ?',opts:['10','14','12','8'],ans:0,exp:'det = (3×4)−(1×2) = 12−2 = 10.'},
+    {q:'If Av = λv, what is v?',opts:['Eigenvalue','Eigenvector','Basis vector','Zero vector'],ans:1,exp:'v is the eigenvector; λ is the corresponding eigenvalue.'},
+   ]},
+ ]},
+
+// ── AP CALCULUS ───────────────────────────────────────────────────────
+{id:'ap-calc',name:'AP Calculus',icon:'AP',color:'var(--purple)',bg:'var(--purple-dim)',ac:'#A78BFA',
+ desc:'AP Calculus AB & BC — Full College Board curriculum',levels:['ap'],ap:true,
+ topicList:[
+  {id:'ap-calc-limits',name:'AP Calc — Unit 1: Limits',level:'ap',
+   videos:[
+    {n:1,t:'Limits Introduction — AP Calculus',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'📉',url:'https://www.youtube.com/watch?v=riXcZT2ICjA'},
+    {n:2,t:'Estimating Limits from Graphs',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=oQF33MFKkiU'},
+    {n:3,t:'Limits Using Algebraic Manipulation',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'✏️',url:'https://www.youtube.com/watch?v=j0_u26Vpb4w'},
+    {n:4,t:'Squeeze Theorem',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'🤏',url:'https://www.youtube.com/watch?v=3XT7-sOxEHk'},
+    {n:5,t:'Continuity — Definition and Types of Discontinuities',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'〰️',url:'https://www.youtube.com/watch?v=joewRl1CTL8'},
+    {n:6,t:'Limits at Infinity',ch:'The Organic Chemistry Tutor',dur:'18:00',src:'YouTube',sc:'src-yt',em:'♾️',url:'https://www.youtube.com/watch?v=nViVR1rImUE'},
+    {n:7,t:'AP Calc Limits — Full Review',ch:'The Organic Chemistry Tutor',dur:'35:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=6_R36zVM8_g'},
+   ],
+   expl:{title:'AP Calculus — Limits',body:[
+    {type:'p',text:'Limits describe what value a function approaches as the input gets close to a particular value. They are the foundation of all of calculus.'},
+    {type:'formula',text:'lim(x→a) f(x) = L means f(x) gets close to L as x gets close to a'},
+    {type:'h3',text:'Limit Laws'},
+    {type:'formula',text:'lim(f+g) = lim f + lim g'},
+    {type:'formula',text:'lim(f·g) = lim f · lim g'},
+    {type:'tip',text:'💡 If the function is continuous at a, then lim(x→a) f(x) = f(a) — just plug in!'},
+    {type:'keypoints',items:[
+     {title:'One-sided limit',text:'lim from left (x→a⁻) or right (x→a⁺) only'},
+     {title:'Limit exists',text:'When left and right limits are equal'},
+     {title:'Continuity',text:'f is continuous at a if lim = f(a)'},
+     {title:'Squeeze Theorem',text:'If g≤f≤h and lim g=lim h=L, then lim f=L'},
+    ]},
+   ]},
+   quiz:[
+    {q:'lim(x→3) (x² − 9)/(x − 3) = ?',opts:['0','3','6','Undefined'],ans:2,exp:'Factor: (x+3)(x−3)/(x−3) = x+3. As x→3: 3+3 = 6.'},
+    {q:'A function is continuous at x=a if:',opts:['f(a) is defined only','The limit exists only','lim(x→a)f(x) = f(a)','f\'(a) exists'],ans:2,exp:'All three must hold: f(a) defined, limit exists, and limit = f(a).'},
+   ]},
+
+  {id:'ap-calc-deriv',name:'AP Calc — Unit 2–3: Derivatives',level:'ap',
+   videos:[
+    {n:1,t:'Derivative — Definition from First Principles',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📈',url:'https://www.youtube.com/watch?v=rAof9Ld5sOg'},
+    {n:2,t:'Basic Derivative Rules (Power, Constant, Sum)',ch:'The Organic Chemistry Tutor',dur:'22:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=EY6FHX6mk6s'},
+    {n:3,t:'Product and Quotient Rules',ch:'The Organic Chemistry Tutor',dur:'25:00',src:'YouTube',sc:'src-yt',em:'✖️',url:'https://www.youtube.com/watch?v=d0iGLqMqQ0o'},
+    {n:4,t:'Chain Rule',ch:'The Organic Chemistry Tutor',dur:'28:00',src:'YouTube',sc:'src-yt',em:'⛓️',url:'https://www.youtube.com/watch?v=HaHsqDjWMLU'},
+    {n:5,t:'Derivatives of trig functions',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'〰️',url:'https://www.youtube.com/watch?v=Bs9alMOJuM0'},
+    {n:6,t:'Implicit Differentiation',ch:'The Organic Chemistry Tutor',dur:'22:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=FDbchronicles'},
+    {n:7,t:'Related Rates',ch:'The Organic Chemistry Tutor',dur:'30:00',src:'YouTube',sc:'src-yt',em:'⏱️',url:'https://www.youtube.com/watch?v=I9mVUo-bhM8'},
+    {n:8,t:'Mean Value Theorem',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=mBF6zFGGDx0'},
+    {n:9,t:'Derivatives — AP Exam Full Review',ch:'The Organic Chemistry Tutor',dur:'50:00',src:'YouTube',sc:'src-yt',em:'📝',url:'https://www.youtube.com/watch?v=5yfh5cf4-0o'},
+   ],
+   expl:{title:'AP Calculus — Derivatives',body:[
+    {type:'p',text:'The derivative measures instantaneous rate of change. It tells you how fast something is changing at a specific moment.'},
+    {type:'formula',text:'f\'(x) = lim(h→0) [f(x+h) − f(x)] / h'},
+    {type:'h3',text:'Key rules'},
+    {type:'formula',text:'Power: d/dx(xⁿ) = nxⁿ⁻¹'},
+    {type:'formula',text:'Chain: d/dx[f(g(x))] = f\'(g(x))·g\'(x)'},
+    {type:'formula',text:'Product: d/dx[fg] = f\'g + fg\''},
+    {type:'tip',text:'💡 Learn the chain rule deeply — it appears in almost every AP exam derivative question.'},
+   ]},
+   quiz:[
+    {q:'d/dx(sin x) = ?',opts:['cos x','-cos x','sin x','-sin x'],ans:0,exp:'d/dx(sin x) = cos x. A standard derivative to memorise.'},
+    {q:'d/dx(x³ · sin x) = ? (Product Rule)',opts:['3x²·sin x','x³·cos x','3x²·sin x + x³·cos x','3x²·cos x'],ans:2,exp:'Product rule: f\'g + fg\' = 3x²·sin x + x³·cos x.'},
+   ]},
+
+  {id:'ap-calc-integ',name:'AP Calc — Unit 5–6: Integration',level:'ap',
+   videos:[
+    {n:1,t:'Riemann Sums — Left, Right, Midpoint',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=STuPnWB-mRQ'},
+    {n:2,t:'Definite Integrals — Introduction',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'∫',url:'https://www.youtube.com/watch?v=0RdI3-8G4Fs'},
+    {n:3,t:'Fundamental Theorem of Calculus — Part 1',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=PGmVvIglZx8'},
+    {n:4,t:'Fundamental Theorem of Calculus — Part 2',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=Dkp9e8-JVlY'},
+    {n:5,t:'U-Substitution (Integration Technique)',ch:'The Organic Chemistry Tutor',dur:'25:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=sdYdnpYn-1o'},
+    {n:6,t:'Integration by Parts',ch:'The Organic Chemistry Tutor',dur:'28:00',src:'YouTube',sc:'src-yt',em:'✂️',url:'https://www.youtube.com/watch?v=rDeuteBPE_A'},
+    {n:7,t:'Area Between Curves',ch:'The Organic Chemistry Tutor',dur:'20:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=bN4UxRTMrMQ'},
+    {n:8,t:'AP Calc Integration — Full Review',ch:'The Organic Chemistry Tutor',dur:'55:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=rCWOdfQ3cwQ'},
+   ],
+   expl:{title:'AP Calculus — Integration',body:[
+    {type:'p',text:'Integration is the reverse of differentiation. It computes accumulated area under a curve.'},
+    {type:'formula',text:'∫xⁿ dx = xⁿ⁺¹/(n+1) + C'},
+    {type:'formula',text:'∫sin x dx = −cos x + C'},
+    {type:'formula',text:'∫cos x dx = sin x + C'},
+    {type:'formula',text:'∫eˣ dx = eˣ + C'},
+    {type:'tip',text:'💡 For u-sub: identify the "inner function" and let u = that function, then find du.'},
+   ]},
+   quiz:[
+    {q:'∫x² dx = ?',opts:['2x + C','x³ + C','x³/3 + C','3x² + C'],ans:2,exp:'Power rule for integration: xⁿ⁺¹/(n+1) + C = x³/3 + C.'},
+    {q:'Fundamental Theorem (Part 2): ∫[a to b] f(x)dx = ?',opts:['f(b)·f(a)','F(b)+F(a)','F(b)−F(a)','F(a)−F(b)'],ans:2,exp:'F(b) − F(a) where F is any antiderivative of f.'},
+   ]},
+ ]},
+
+// ── AP PHYSICS ───────────────────────────────────────────────────────
+{id:'ap-phys',name:'AP Physics 1 & 2',icon:'AP⚛',color:'var(--blue)',bg:'var(--blue-dim)',ac:'#4A9EF5',
+ desc:'AP Physics 1 (Mechanics) and AP Physics 2 (E&M, Waves, Thermo)',levels:['ap'],ap:true,
+ topicList:[
+  {id:'ap-phys-mech',name:'AP Physics 1 — Kinematics & Newton',level:'ap',
+   videos:[
+    {n:1,t:'Kinematics — Displacement, Velocity, Acceleration',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🚀',url:'https://www.youtube.com/watch?v=ZzPAtPEoAFw'},
+    {n:2,t:'Kinematic Equations — How to Use Them',ch:'The Organic Chemistry Tutor',dur:'25:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=96pRBRxqFu0'},
+    {n:3,t:'Projectile Motion — Full Lesson',ch:'The Organic Chemistry Tutor',dur:'30:00',src:'YouTube',sc:'src-yt',em:'🏹',url:'https://www.youtube.com/watch?v=aY8z2qO44WA'},
+    {n:4,t:'Newton\'s First and Second Law',ch:'CrashCourse Physics',dur:'9:58',src:'CrashCourse',sc:'src-cc',em:'🍎',url:'https://www.youtube.com/watch?v=kKKM8Y-u7ds'},
+    {n:5,t:'Free Body Diagrams — Drawing and Solving',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'⬆️',url:'https://www.youtube.com/watch?v=ou9YMWlJgkE'},
+    {n:6,t:'Newton\'s Third Law and Tension',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🔗',url:'https://www.youtube.com/watch?v=JthH2PNMR5o'},
+    {n:7,t:'Friction — Static and Kinetic',ch:'The Organic Chemistry Tutor',dur:'20:00',src:'YouTube',sc:'src-yt',em:'🔩',url:'https://www.youtube.com/watch?v=zo7WAYkuMTE'},
+    {n:8,t:'Circular Motion — Centripetal Force',ch:'CrashCourse Physics',dur:'9:47',src:'CrashCourse',sc:'src-cc',em:'🔄',url:'https://www.youtube.com/watch?v=bpFK2VCRHUs'},
+    {n:9,t:'AP Physics 1 Full Review — Mechanics',ch:'The Organic Chemistry Tutor',dur:'60:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=qA2QiKFOzjg'},
+   ],
+   expl:{title:'AP Physics 1 — Kinematics & Newton\'s Laws',body:[
+    {type:'p',text:'AP Physics 1 covers mechanics — the study of motion and forces.'},
+    {type:'h3',text:'The big three kinematic equations'},
+    {type:'formula',text:'v = u + at'},
+    {type:'formula',text:'s = ut + ½at²'},
+    {type:'formula',text:'v² = u² + 2as'},
+    {type:'h3',text:'Newton\'s Laws'},
+    {type:'formula',text:'ΣF = ma  (net force = mass × acceleration)'},
+    {type:'tip',text:'💡 On AP free-response questions, always draw the free body diagram first before writing equations.'},
+   ]},
+   quiz:[
+    {q:'Ball dropped from rest, falls for 3s. Final speed? (g=10 m/s²)',opts:['10 m/s','20 m/s','30 m/s','40 m/s'],ans:2,exp:'v = u+at = 0+(10)(3) = 30 m/s.'},
+    {q:'2 kg box, net force 8 N. Acceleration?',opts:['2 m/s²','4 m/s²','6 m/s²','16 m/s²'],ans:1,exp:'a = F/m = 8/2 = 4 m/s².'},
+   ]},
+
+  {id:'ap-phys-energy',name:'AP Physics 1 — Energy & Momentum',level:'ap',
+   videos:[
+    {n:1,t:'Work and Work-Energy Theorem',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=w4QFJb9a8vo'},
+    {n:2,t:'Kinetic Energy and Potential Energy',ch:'CrashCourse Physics',dur:'10:07',src:'CrashCourse',sc:'src-cc',em:'🎢',url:'https://www.youtube.com/watch?v=3mier94pbnU'},
+    {n:3,t:'Conservation of Energy',ch:'The Organic Chemistry Tutor',dur:'26:00',src:'YouTube',sc:'src-yt',em:'♻️',url:'https://www.youtube.com/watch?v=rKwK06stPS8'},
+    {n:4,t:'Power',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'💡',url:'https://www.youtube.com/watch?v=qxkGNs3vRIk'},
+    {n:5,t:'Momentum and Impulse',ch:'CrashCourse Physics',dur:'9:40',src:'CrashCourse',sc:'src-cc',em:'💥',url:'https://www.youtube.com/watch?v=Oc7sBLZCDSk'},
+    {n:6,t:'Conservation of Momentum',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🎱',url:'https://www.youtube.com/watch?v=XFhntPxow0U'},
+    {n:7,t:'Elastic and Inelastic Collisions',ch:'The Organic Chemistry Tutor',dur:'25:00',src:'YouTube',sc:'src-yt',em:'💢',url:'https://www.youtube.com/watch?v=9VEQGG4C0lI'},
+   ],
+   expl:{title:'AP Physics 1 — Energy & Momentum',body:[
+    {type:'formula',text:'KE = ½mv²  |  PE = mgh'},
+    {type:'formula',text:'W = F·d·cos θ (Joules)'},
+    {type:'formula',text:'p = mv (momentum)  |  J = Δp = FΔt (impulse)'},
+    {type:'tip',text:'💡 In AP FRQ: explicitly state which conservation law you\'re using and why it applies.'},
+   ]},
+   quiz:[
+    {q:'5 kg object at 4 m/s. KE = ?',opts:['10 J','20 J','40 J','80 J'],ans:2,exp:'KE = ½mv² = ½×5×16 = 40 J.'},
+    {q:'Momentum is conserved when:',opts:['No friction','No gravity','No net external force','Elastic collision only'],ans:2,exp:'Momentum is conserved whenever the net external force on the system is zero.'},
+   ]},
+ ]},
+
+// ── AP BIOLOGY ───────────────────────────────────────────────────────
+{id:'ap-bio',name:'AP Biology',icon:'AP🧬',color:'var(--green)',bg:'var(--green-dim)',ac:'#3DD68C',
+ desc:'Full AP Biology curriculum — cells through ecology',levels:['ap'],ap:true,
+ topicList:[
+  {id:'ap-bio-cell',name:'AP Bio — Unit 1–2: Cell Biology',level:'ap',
+   videos:[
+    {n:1,t:'Water and Carbon — Chemistry of Life',ch:'CrashCourse Biology',dur:'12:11',src:'CrashCourse',sc:'src-cc',em:'💧',url:'https://www.youtube.com/watch?v=QnQe0xW_JY4'},
+    {n:2,t:'Biological Macromolecules',ch:'CrashCourse Biology',dur:'12:23',src:'CrashCourse',sc:'src-cc',em:'🧪',url:'https://www.youtube.com/watch?v=H8WJ2KENlK0'},
+    {n:3,t:'Cell Structure — Prokaryotes and Eukaryotes',ch:'CrashCourse Biology',dur:'12:45',src:'CrashCourse',sc:'src-cc',em:'🔬',url:'https://www.youtube.com/watch?v=8IlzKri08kk'},
+    {n:4,t:'Cell Membranes — Structure and Function',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'🧱',url:'https://www.youtube.com/watch?v=ZWjKbFucFbQ'},
+    {n:5,t:'Membrane Transport — Diffusion and Osmosis',ch:'CrashCourse Biology',dur:'13:16',src:'CrashCourse',sc:'src-cc',em:'🌊',url:'https://www.youtube.com/watch?v=aubZU0iWtgI'},
+    {n:6,t:'Active Transport',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'⬆️',url:'https://www.youtube.com/watch?v=k6MnPdEaTlk'},
+    {n:7,t:'Enzymes — How They Work',ch:'CrashCourse Biology',dur:'10:53',src:'CrashCourse',sc:'src-cc',em:'⚙️',url:'https://www.youtube.com/watch?v=yk14dOOvwMk'},
+    {n:8,t:'Cellular Respiration — Glycolysis',ch:'CrashCourse Biology',dur:'11:27',src:'CrashCourse',sc:'src-cc',em:'🔥',url:'https://www.youtube.com/watch?v=00jbG_cfGuQ'},
+    {n:9,t:'Cellular Respiration — Krebs Cycle and ETC',ch:'Khan Academy',dur:'18:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=mfgCcFXUZRk'},
+    {n:10,t:'Photosynthesis — Light Reactions',ch:'CrashCourse Biology',dur:'13:13',src:'CrashCourse',sc:'src-cc',em:'🌱',url:'https://www.youtube.com/watch?v=sQK3Yr4Sc_k'},
+    {n:11,t:'Photosynthesis — Calvin Cycle',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🌿',url:'https://www.youtube.com/watch?v=slm6D2VEXYs'},
+   ],
+   expl:{title:'AP Biology — Cell Biology',body:[
+    {type:'p',text:'AP Biology Unit 1–2 covers the chemistry of life and cell structure — the foundation of all biology.'},
+    {type:'formula',text:'Photosynthesis: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂'},
+    {type:'formula',text:'Cellular Respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP'},
+    {type:'tip',text:'💡 AP Bio loves asking about enzyme inhibition and membrane transport — know them deeply.'},
+    {type:'keypoints',items:[
+     {title:'Phospholipid bilayer',text:'Hydrophilic heads out, hydrophobic tails in'},
+     {title:'Passive transport',text:'No energy needed — moves down concentration gradient'},
+     {title:'Active transport',text:'Requires ATP — moves against gradient'},
+     {title:'ATP yield',text:'Cellular respiration produces ~30–32 ATP per glucose'},
+    ]},
+   ]},
+   quiz:[
+    {q:'Osmosis is the movement of ___ across a membrane.',opts:['Glucose','Proteins','Water','Sodium ions'],ans:2,exp:'Osmosis is specifically the diffusion of water across a selectively permeable membrane.'},
+    {q:'Which process uses sunlight to make glucose?',opts:['Cellular respiration','Fermentation','Photosynthesis','Glycolysis'],ans:2,exp:'Photosynthesis converts light energy into chemical energy stored as glucose.'},
+   ]},
+
+  {id:'ap-bio-genetics',name:'AP Bio — Unit 3–4: Genetics',level:'ap',
+   videos:[
+    {n:1,t:'DNA Structure — Double Helix',ch:'CrashCourse Biology',dur:'14:59',src:'CrashCourse',sc:'src-cc',em:'🧬',url:'https://www.youtube.com/watch?v=8kK2zwjRV0M'},
+    {n:2,t:'DNA Replication',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=bee6PWUgPo8'},
+    {n:3,t:'Transcription — DNA to mRNA',ch:'CrashCourse Biology',dur:'12:55',src:'CrashCourse',sc:'src-cc',em:'📡',url:'https://www.youtube.com/watch?v=itsb2SqR-R0'},
+    {n:4,t:'Translation — mRNA to Protein',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🏭',url:'https://www.youtube.com/watch?v=TfYf_rPWUdY'},
+    {n:5,t:'Mitosis — Cell Division for Growth',ch:'CrashCourse Biology',dur:'13:57',src:'CrashCourse',sc:'src-cc',em:'✂️',url:'https://www.youtube.com/watch?v=L0k-enzoeOM'},
+    {n:6,t:'Meiosis and Genetic Variation',ch:'CrashCourse Biology',dur:'12:59',src:'CrashCourse',sc:'src-cc',em:'🔀',url:'https://www.youtube.com/watch?v=qCLmR9-YY7o'},
+    {n:7,t:'Mendelian Genetics and Punnett Squares',ch:'Amoeba Sisters',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🟩',url:'https://www.youtube.com/watch?v=D5ymMYcLtv0'},
+    {n:8,t:'Non-Mendelian Genetics — Incomplete Dominance, Codominance',ch:'CrashCourse Biology',dur:'11:21',src:'CrashCourse',sc:'src-cc',em:'🎨',url:'https://www.youtube.com/watch?v=4-yCzFI1_cA'},
+    {n:9,t:'Mutations — Types and Effects',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'⚠️',url:'https://www.youtube.com/watch?v=hoz1UBL5JGk'},
+    {n:10,t:'Gene Expression and Regulation',ch:'CrashCourse Biology',dur:'13:26',src:'CrashCourse',sc:'src-cc',em:'🎚️',url:'https://www.youtube.com/watch?v=TUFIEmNNCPo'},
+   ],
+   expl:{title:'AP Biology — Genetics',body:[
+    {type:'formula',text:'DNA → (Transcription) → mRNA → (Translation) → Protein'},
+    {type:'p',text:'The Central Dogma of molecular biology: genetic information flows from DNA to RNA to protein.'},
+    {type:'keypoints',items:[
+     {title:'Gene',text:'Segment of DNA that codes for a protein'},
+     {title:'Allele',text:'Different form of the same gene'},
+     {title:'Dominant (A)',text:'Expressed even with one copy'},
+     {title:'Recessive (a)',text:'Only expressed when both alleles are recessive (aa)'},
+    ]},
+    {type:'tip',text:'💡 On AP Bio FRQs about genetics: draw the Punnett square, state the ratio, and explain in words.'},
+   ]},
+   quiz:[
+    {q:'DNA replication is called ___ because each new molecule has one old and one new strand.',opts:['Conservative','Dispersive','Semi-conservative','Progressive'],ans:2,exp:'Semi-conservative replication: each daughter DNA has one original strand and one newly synthesised strand.'},
+    {q:'Where does translation occur?',opts:['Nucleus','Mitochondria','Ribosome','Golgi apparatus'],ans:2,exp:'Translation occurs at ribosomes — they read mRNA and assemble amino acids into proteins.'},
+   ]},
+ ]},
+
+// ── AP CHEMISTRY ─────────────────────────────────────────────────────
+{id:'ap-chem',name:'AP Chemistry',icon:'AP⚗',color:'var(--orange)',bg:'var(--orange-dim)',ac:'#FB923C',
+ desc:'Full AP Chemistry — atomic structure through equilibrium',levels:['ap'],ap:true,
+ topicList:[
+  {id:'ap-chem-atomic',name:'AP Chem — Unit 1–2: Atomic Structure',level:'ap',
+   videos:[
+    {n:1,t:'Atomic Structure — Electrons, Protons, Neutrons',ch:'CrashCourse Chemistry',dur:'11:00',src:'CrashCourse',sc:'src-cc',em:'⚛️',url:'https://www.youtube.com/watch?v=FSyAehMdpyI'},
+    {n:2,t:'The Periodic Table — Trends and Patterns',ch:'CrashCourse Chemistry',dur:'11:10',src:'CrashCourse',sc:'src-cc',em:'📊',url:'https://www.youtube.com/watch?v=0RRVV4Diomg'},
+    {n:3,t:'Electron Configuration',ch:'The Organic Chemistry Tutor',dur:'29:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=Ef_yG5Iuvqk'},
+    {n:4,t:'Periodic Trends — Ionisation Energy, Atomic Radius',ch:'Khan Academy',dur:'15:00',src:'YouTube',sc:'src-yt',em:'📏',url:'https://www.youtube.com/watch?v=qBvHbMWKFD0'},
+    {n:5,t:'Chemical Bonding — Ionic Bonds',ch:'CrashCourse Chemistry',dur:'11:00',src:'CrashCourse',sc:'src-cc',em:'🔗',url:'https://www.youtube.com/watch?v=QqjcCvzWwww'},
+    {n:6,t:'Covalent Bonds and Lewis Structures',ch:'Khan Academy',dur:'18:00',src:'YouTube',sc:'src-yt',em:'🤝',url:'https://www.youtube.com/watch?v=B1iGAXMDbGY'},
+    {n:7,t:'VSEPR Theory — Molecular Geometry',ch:'The Organic Chemistry Tutor',dur:'22:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=dNPbqCpMDu8'},
+    {n:8,t:'Intermolecular Forces',ch:'CrashCourse Chemistry',dur:'11:10',src:'CrashCourse',sc:'src-cc',em:'🧲',url:'https://www.youtube.com/watch?v=8qfzpJvsp04'},
+   ],
+   expl:{title:'AP Chemistry — Atomic Structure & Bonding',body:[
+    {type:'p',text:'AP Chemistry starts with understanding atoms and how they bond — this underpins everything else in the course.'},
+    {type:'formula',text:'Electron config of Ca: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s²'},
+    {type:'h3',text:'Periodic trends (moving left to right across a period)'},
+    {type:'keypoints',items:[
+     {title:'Atomic radius',text:'Decreases left → right (more protons, same shells)'},
+     {title:'Ionisation energy',text:'Increases left → right (harder to remove electron)'},
+     {title:'Electronegativity',text:'Increases left → right (F is highest)'},
+     {title:'Metallic character',text:'Decreases left → right'},
+    ]},
+    {type:'tip',text:'💡 VSEPR: count electron pairs (bonding + lone pairs) to predict shape. 4 pairs = tetrahedral if no lone pairs.'},
+   ]},
+   quiz:[
+    {q:'Electronegativity generally ___ across a period (left→right).',opts:['Decreases','Stays the same','Increases','Varies randomly'],ans:2,exp:'Electronegativity increases from left to right across a period because nuclear charge increases while shielding stays similar.'},
+    {q:'Lewis structure: how many bonds does carbon form?',opts:['2','3','4','6'],ans:2,exp:'Carbon has 4 valence electrons and forms 4 bonds to complete its octet.'},
+   ]},
+
+  {id:'ap-chem-stoich',name:'AP Chem — Unit 3–4: Reactions & Stoichiometry',level:'ap',
+   videos:[
+    {n:1,t:'Moles and Molar Mass',ch:'CrashCourse Chemistry',dur:'11:01',src:'CrashCourse',sc:'src-cc',em:'🦔',url:'https://www.youtube.com/watch?v=AsqEkF7hcII'},
+    {n:2,t:'Stoichiometry — Mole Ratios',ch:'CrashCourse Chemistry',dur:'11:44',src:'CrashCourse',sc:'src-cc',em:'⚗️',url:'https://www.youtube.com/watch?v=UL1jmJaUkaQ'},
+    {n:3,t:'Limiting Reagent',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🚦',url:'https://www.youtube.com/watch?v=A9Kb1hxE7CY'},
+    {n:4,t:'Types of Chemical Reactions',ch:'CrashCourse Chemistry',dur:'10:28',src:'CrashCourse',sc:'src-cc',em:'🔥',url:'https://www.youtube.com/watch?v=0KULWaQTMf8'},
+    {n:5,t:'Acid-Base Reactions',ch:'CrashCourse Chemistry',dur:'12:04',src:'CrashCourse',sc:'src-cc',em:'🧪',url:'https://www.youtube.com/watch?v=m0oNhY6f9-E'},
+    {n:6,t:'Oxidation-Reduction (Redox) Reactions',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🔋',url:'https://www.youtube.com/watch?v=5DTqZD5UVdk'},
+    {n:7,t:'Solution Chemistry and Molarity',ch:'CrashCourse Chemistry',dur:'11:02',src:'CrashCourse',sc:'src-cc',em:'💧',url:'https://www.youtube.com/watch?v=Gsi3QMbS2pY'},
+    {n:8,t:'Chemical Equilibrium — Le Chatelier\'s Principle',ch:'CrashCourse Chemistry',dur:'10:57',src:'CrashCourse',sc:'src-cc',em:'⚖️',url:'https://www.youtube.com/watch?v=1V4UfYHk_HQ'},
+   ],
+   expl:{title:'AP Chemistry — Reactions & Stoichiometry',body:[
+    {type:'p',text:'Stoichiometry is the calculation of reactants and products in chemical reactions using mole ratios.'},
+    {type:'formula',text:'Moles = mass (g) / molar mass (g/mol)'},
+    {type:'formula',text:'Molarity (M) = moles of solute / litres of solution'},
+    {type:'tip',text:'💡 Always balance the equation first before doing any stoichiometry calculation.'},
+   ]},
+   quiz:[
+    {q:'How many moles in 44g of CO₂? (M=44 g/mol)',opts:['0.5','1','2','44'],ans:1,exp:'moles = 44/44 = 1 mol.'},
+    {q:'Le Chatelier\'s principle: adding more reactant to equilibrium ___ product.',opts:['Decreases','Has no effect on','Increases','Eliminates'],ans:2,exp:'Adding reactant shifts equilibrium toward products to reduce the stress — Le Chatelier\'s principle.'},
+   ]},
+ ]},
+
+// ── PYTHON PROGRAMMING (FULL ORDERED COURSE) ─────────────────────────
+{id:'python',name:'Python Programming',icon:'🐍',color:'var(--teal)',bg:'var(--teal-dim)',ac:'#2DD4BF',
+ desc:'Complete Python — Beginner to OOP & Projects, in lesson order',levels:['11-12','college'],
+ topicList:[
+  {id:'py-basics',name:'Python — Part 1: Getting Started',level:'11-12',
+   videos:[
+    {n:1,t:'Lesson 1 — What Is Python? Installation & Setup',ch:'freeCodeCamp',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🐍',url:'https://www.youtube.com/watch?v=rfscVS0vtbw'},
+    {n:2,t:'Lesson 2 — Your First Program: print() and comments',ch:'freeCodeCamp',dur:'8:00',src:'YouTube',sc:'src-yt',em:'👋',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=600'},
+    {n:3,t:'Lesson 3 — Variables and Data Types (int, float, str, bool)',ch:'freeCodeCamp',dur:'12:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=1200'},
+    {n:4,t:'Lesson 4 — User Input and Type Conversion',ch:'freeCodeCamp',dur:'10:00',src:'YouTube',sc:'src-yt',em:'⌨️',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=2000'},
+    {n:5,t:'Lesson 5 — String Operations and Formatting',ch:'Corey Schafer',dur:'15:00',src:'YouTube',sc:'src-yt',em:'💬',url:'https://www.youtube.com/watch?v=k9TUPpGqYTo'},
+    {n:6,t:'Lesson 6 — Arithmetic Operators and Math',ch:'freeCodeCamp',dur:'8:00',src:'YouTube',sc:'src-yt',em:'➕',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=3000'},
+    {n:7,t:'Lesson 7 — Conditionals: if, elif, else',ch:'Corey Schafer',dur:'13:00',src:'YouTube',sc:'src-yt',em:'🔀',url:'https://www.youtube.com/watch?v=DZwmZ8Usvnk'},
+    {n:8,t:'Lesson 8 — Comparison and Logical Operators',ch:'freeCodeCamp',dur:'10:00',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=4000'},
+   ],
+   expl:{title:'Python — Getting Started',body:[
+    {type:'p',text:'Python is one of the world\'s most popular programming languages. It is readable, versatile, and beginner-friendly.'},
+    {type:'formula',text:'print("Hello, World!")   # Your first program'},
+    {type:'h3',text:'Core data types'},
+    {type:'keypoints',items:[
+     {title:'int',text:'Whole numbers: 5, -3, 100'},
+     {title:'float',text:'Decimal numbers: 3.14, -0.5'},
+     {title:'str',text:'Text in quotes: "Hello", \'world\''},
+     {title:'bool',text:'True or False only'},
+    ]},
+    {type:'formula',text:'name = input("Enter your name: ")'},
+    {type:'tip',text:'💡 Python is case-sensitive: "Name" and "name" are different variables.'},
+   ]},
+   quiz:[
+    {q:'What does print() do?',opts:['Stores data','Displays output to console','Creates a variable','Opens a file'],ans:1,exp:'print() outputs values to the console/terminal.'},
+    {q:'Which data type is "Hello"?',opts:['int','float','bool','str'],ans:3,exp:'"Hello" is a string (str) — text enclosed in quotes.'},
+    {q:'What is 7 % 3 in Python?',opts:['2','2.33','1','0'],ans:2,exp:'% is the modulo operator — it returns the remainder. 7 ÷ 3 = 2 remainder 1.'},
+   ]},
+
+  {id:'py-control',name:'Python — Part 2: Loops & Functions',level:'11-12',
+   videos:[
+    {n:1,t:'Lesson 9 — while Loops',ch:'Corey Schafer',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🔁',url:'https://www.youtube.com/watch?v=94UHCEmprCY'},
+    {n:2,t:'Lesson 10 — for Loops and range()',ch:'Corey Schafer',dur:'11:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=6iF8Xb7Z3wQ'},
+    {n:3,t:'Lesson 11 — break, continue, pass',ch:'freeCodeCamp',dur:'8:00',src:'YouTube',sc:'src-yt',em:'⏸️',url:'https://www.youtube.com/watch?v=rfscVS0vtbw&t=7000'},
+    {n:4,t:'Lesson 12 — Functions — def and return',ch:'Corey Schafer',dur:'15:00',src:'YouTube',sc:'src-yt',em:'🔧',url:'https://www.youtube.com/watch?v=9Os0o3wzS_I'},
+    {n:5,t:'Lesson 13 — Function Arguments and Default Parameters',ch:'Corey Schafer',dur:'13:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=9Os0o3wzS_I&t=500'},
+    {n:6,t:'Lesson 14 — Scope — Local vs Global Variables',ch:'Corey Schafer',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🌍',url:'https://www.youtube.com/watch?v=QVdf0LgmICw'},
+    {n:7,t:'Lesson 15 — Lists — Creation, Indexing, Slicing',ch:'Corey Schafer',dur:'18:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=W8KRzm-HUcc'},
+    {n:8,t:'Lesson 16 — List Methods and List Comprehensions',ch:'Corey Schafer',dur:'14:00',src:'YouTube',sc:'src-yt',em:'📝',url:'https://www.youtube.com/watch?v=3dt4OGnU5sM'},
+    {n:9,t:'Lesson 17 — Dictionaries',ch:'Corey Schafer',dur:'16:00',src:'YouTube',sc:'src-yt',em:'📚',url:'https://www.youtube.com/watch?v=daefaLgNkw0'},
+    {n:10,t:'Lesson 18 — Tuples and Sets',ch:'Corey Schafer',dur:'13:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=W8KRzm-HUcc&t=1000'},
+   ],
+   expl:{title:'Python — Loops & Functions',body:[
+    {type:'h3',text:'for loop'},
+    {type:'formula',text:'for i in range(5):\n    print(i)   # prints 0 1 2 3 4'},
+    {type:'h3',text:'while loop'},
+    {type:'formula',text:'x = 0\nwhile x < 5:\n    x += 1   # runs until x equals 5'},
+    {type:'h3',text:'Function'},
+    {type:'formula',text:'def add(a, b):\n    return a + b\nresult = add(3, 4)  # result = 7'},
+    {type:'tip',text:'💡 Use a for loop when you know how many iterations. Use while when you don\'t.'},
+   ]},
+   quiz:[
+    {q:'range(3) produces:',opts:['1, 2, 3','0, 1, 2','0, 1, 2, 3','1, 2'],ans:1,exp:'range(3) = 0, 1, 2. Python ranges start at 0 and exclude the end.'},
+    {q:'What keyword exits a function and sends a value back?',opts:['break','exit','return','yield'],ans:2,exp:'return exits the function and passes the value back to the caller.'},
+    {q:'mylist = [1,2,3]. mylist[1] = ?',opts:['1','2','3','IndexError'],ans:1,exp:'Python uses zero-based indexing: index 0=1, index 1=2, index 2=3.'},
+   ]},
+
+  {id:'py-oop',name:'Python — Part 3: OOP & Files',level:'11-12',
+   videos:[
+    {n:1,t:'Lesson 19 — Object-Oriented Programming — Introduction',ch:'Corey Schafer',dur:'15:00',src:'YouTube',sc:'src-yt',em:'🏗️',url:'https://www.youtube.com/watch?v=ZDa-Z5JzLYM'},
+    {n:2,t:'Lesson 20 — Classes and Instances',ch:'Corey Schafer',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🧱',url:'https://www.youtube.com/watch?v=ZDa-Z5JzLYM&t=600'},
+    {n:3,t:'Lesson 21 — Class Methods and Static Methods',ch:'Corey Schafer',dur:'16:00',src:'YouTube',sc:'src-yt',em:'⚙️',url:'https://www.youtube.com/watch?v=rq8cL2XMM5M'},
+    {n:4,t:'Lesson 22 — Inheritance',ch:'Corey Schafer',dur:'15:00',src:'YouTube',sc:'src-yt',em:'👨‍👦',url:'https://www.youtube.com/watch?v=RSl87lqOXDE'},
+    {n:5,t:'Lesson 23 — File Handling — Reading and Writing',ch:'Corey Schafer',dur:'20:00',src:'YouTube',sc:'src-yt',em:'📁',url:'https://www.youtube.com/watch?v=Uh2ebFW8OYM'},
+    {n:6,t:'Lesson 24 — Exception Handling — try/except',ch:'Corey Schafer',dur:'16:00',src:'YouTube',sc:'src-yt',em:'⚠️',url:'https://www.youtube.com/watch?v=NIWwJbo-9_8'},
+    {n:7,t:'Lesson 25 — Modules and Importing',ch:'Corey Schafer',dur:'13:00',src:'YouTube',sc:'src-yt',em:'📦',url:'https://www.youtube.com/watch?v=CqvZ3vGoGs8'},
+    {n:8,t:'Lesson 26 — Working with APIs (requests library)',ch:'freeCodeCamp',dur:'25:00',src:'YouTube',sc:'src-yt',em:'🌐',url:'https://www.youtube.com/watch?v=GMppyAPbLYk'},
+    {n:9,t:'MIT 6.0001 Python — Full Lecture 1',ch:'MIT OCW',dur:'50:00',src:'MIT OCW',sc:'src-mit',em:'🏫',url:'https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/'},
+   ],
+   expl:{title:'Python — OOP & File Handling',body:[
+    {type:'h3',text:'A basic class'},
+    {type:'formula',text:'class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        return "Woof!"'},
+    {type:'h3',text:'Inheritance'},
+    {type:'formula',text:'class Poodle(Dog):\n    pass   # inherits all Dog methods'},
+    {type:'h3',text:'File reading'},
+    {type:'formula',text:'with open("file.txt", "r") as f:\n    content = f.read()'},
+    {type:'tip',text:'💡 Always use "with open()" — it automatically closes the file even if an error occurs.'},
+   ]},
+   quiz:[
+    {q:'__init__ in a class is called a:',opts:['Method','Constructor','Attribute','Module'],ans:1,exp:'__init__ is the constructor — it runs automatically when you create a new instance of the class.'},
+    {q:'What does "r" mean in open("file.txt","r")?',opts:['Replace','Read','Run','Refresh'],ans:1,exp:'"r" mode opens the file for reading only. Use "w" to write, "a" to append.'},
+   ]},
+
+  {id:'py-dsa',name:'Python — Part 4: Data Structures & Algorithms',level:'college',
+   videos:[
+    {n:1,t:'Big O Notation — Introduction',ch:'CS Dojo',dur:'18:00',src:'YouTube',sc:'src-yt',em:'O()',url:'https://www.youtube.com/watch?v=D6xkbGLQesk'},
+    {n:2,t:'Arrays and Linked Lists',ch:'freeCodeCamp',dur:'30:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=RBSGKlAvoiM'},
+    {n:3,t:'Stacks and Queues',ch:'freeCodeCamp',dur:'25:00',src:'YouTube',sc:'src-yt',em:'📚',url:'https://www.youtube.com/watch?v=RBSGKlAvoiM&t=1500'},
+    {n:4,t:'Hash Tables / Dictionaries',ch:'CS Dojo',dur:'17:00',src:'YouTube',sc:'src-yt',em:'🗂️',url:'https://www.youtube.com/watch?v=shs0KM3wKv8'},
+    {n:5,t:'Trees and Binary Search Trees',ch:'freeCodeCamp',dur:'35:00',src:'YouTube',sc:'src-yt',em:'🌲',url:'https://www.youtube.com/watch?v=RBSGKlAvoiM&t=3000'},
+    {n:6,t:'Recursion — Concept and Examples',ch:'freeCodeCamp',dur:'19:00',src:'YouTube',sc:'src-yt',em:'🔁',url:'https://www.youtube.com/watch?v=IJDJ0kBx2LM'},
+    {n:7,t:'Sorting — Bubble, Selection, Insertion',ch:'CrashCourse CS',dur:'12:00',src:'CrashCourse',sc:'src-cc',em:'📊',url:'https://www.youtube.com/watch?v=kPRA0W1kECg'},
+    {n:8,t:'Sorting — Merge Sort and Quick Sort',ch:'freeCodeCamp',dur:'22:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=es2T6KY45cA'},
+    {n:9,t:'Binary Search',ch:'CS Dojo',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🔍',url:'https://www.youtube.com/watch?v=j5uXyPJ0Pew'},
+    {n:10,t:'Graph Algorithms — BFS and DFS',ch:'William Fiset',dur:'25:00',src:'YouTube',sc:'src-yt',em:'🕸️',url:'https://www.youtube.com/watch?v=pcKY4hjDrxk'},
+    {n:11,t:'Dynamic Programming — Introduction',ch:'freeCodeCamp',dur:'30:00',src:'YouTube',sc:'src-yt',em:'🧩',url:'https://www.youtube.com/watch?v=oBt53YbR9Kk'},
+    {n:12,t:'MIT 6.006 Algorithms — Lecture 1',ch:'MIT OCW',dur:'56:00',src:'MIT OCW',sc:'src-mit',em:'🏫',url:'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/'},
+   ],
+   expl:{title:'Python — Data Structures & Algorithms',body:[
+    {type:'p',text:'DSA is the foundation of software engineering. Knowing which data structure to use and why separates good engineers from great ones.'},
+    {type:'formula',text:'Binary Search: O(log n)  |  Merge Sort: O(n log n)  |  Bubble Sort: O(n²)'},
+    {type:'keypoints',items:[
+     {title:'Stack',text:'LIFO — Last In, First Out (like a stack of plates)'},
+     {title:'Queue',text:'FIFO — First In, First Out (like a line)'},
+     {title:'Hash Map',text:'Key-value pairs, O(1) average access'},
+     {title:'BST',text:'Binary Search Tree — O(log n) search if balanced'},
+    ]},
+   ]},
+   quiz:[
+    {q:'Big O of binary search?',opts:['O(1)','O(n)','O(log n)','O(n²)'],ans:2,exp:'Binary search halves the problem each step → O(log n).'},
+    {q:'A stack uses ___ order.',opts:['FIFO','LIFO','Random','Sorted'],ans:1,exp:'LIFO — Last In, First Out. The last item pushed is the first to be popped.'},
+   ]},
+ ]},
+
+// ── AP ECONOMICS ─────────────────────────────────────────────────────
+{id:'ap-econ',name:'AP Economics',icon:'AP📈',color:'var(--teal)',bg:'var(--teal-dim)',ac:'#2DD4BF',
+ desc:'AP Microeconomics and AP Macroeconomics',levels:['ap'],ap:true,
+ topicList:[
+  {id:'ap-micro',name:'AP Microeconomics',level:'ap',
+   videos:[
+    {n:1,t:'Intro to Economics — Scarcity and Choice',ch:'CrashCourse Economics',dur:'10:04',src:'CrashCourse',sc:'src-cc',em:'💰',url:'https://www.youtube.com/watch?v=swnoF533C_c'},
+    {n:2,t:'Supply and Demand — The Model',ch:'CrashCourse Economics',dur:'11:01',src:'CrashCourse',sc:'src-cc',em:'⚖️',url:'https://www.youtube.com/watch?v=g9oDjmTNRxg'},
+    {n:3,t:'Shifts in Supply and Demand',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🔀',url:'https://www.youtube.com/watch?v=ubLNMFWb7Do'},
+    {n:4,t:'Elasticity of Demand',ch:'CrashCourse Economics',dur:'9:36',src:'CrashCourse',sc:'src-cc',em:'📊',url:'https://www.youtube.com/watch?v=E6RSbZhYCKA'},
+    {n:5,t:'Consumer and Producer Surplus',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🛒',url:'https://www.youtube.com/watch?v=BKkbKSZ9O4E'},
+    {n:6,t:'Market Failure and Externalities',ch:'CrashCourse Economics',dur:'10:32',src:'CrashCourse',sc:'src-cc',em:'🏭',url:'https://www.youtube.com/watch?v=qgwKEtQCBcM'},
+    {n:7,t:'Perfectly Competitive Markets',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🏪',url:'https://www.youtube.com/watch?v=mCi5j7nEnkc'},
+    {n:8,t:'Monopoly',ch:'CrashCourse Economics',dur:'9:22',src:'CrashCourse',sc:'src-cc',em:'🏰',url:'https://www.youtube.com/watch?v=LjivT2gnMOE'},
+    {n:9,t:'Factor Markets — Labour and Capital',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'👷',url:'https://www.youtube.com/watch?v=F4MFZiHxKn0'},
+    {n:10,t:'AP Microeconomics — Full Review',ch:'Khan Academy',dur:'45:00',src:'YouTube',sc:'src-yt',em:'📋',url:'https://www.youtube.com/watch?v=swnoF533C_c'},
+   ],
+   expl:{title:'AP Microeconomics',body:[
+    {type:'p',text:'Microeconomics studies how individual consumers and firms make decisions and interact in markets.'},
+    {type:'formula',text:'Law of Demand: Price ↑ → Quantity demanded ↓'},
+    {type:'formula',text:'Law of Supply: Price ↑ → Quantity supplied ↑'},
+    {type:'formula',text:'Price Elasticity of Demand = % change in Qd / % change in Price'},
+    {type:'tip',text:'💡 On the AP exam: always draw the supply/demand diagram first, then label equilibrium before showing the shift.'},
+   ]},
+   quiz:[
+    {q:'Price rises → quantity demanded generally:',opts:['Rises','Falls','Stays same','Doubles'],ans:1,exp:'Law of Demand: higher prices → lower quantity demanded, all else equal.'},
+    {q:'A monopolist faces a ___ demand curve.',opts:['Perfectly elastic','Perfectly inelastic','Downward sloping','Horizontal'],ans:2,exp:'A monopolist is the only seller, so it faces the entire downward-sloping market demand curve.'},
+   ]},
+
+  {id:'ap-macro',name:'AP Macroeconomics',level:'ap',
+   videos:[
+    {n:1,t:'Measuring the Economy — GDP',ch:'CrashCourse Economics',dur:'9:36',src:'CrashCourse',sc:'src-cc',em:'📊',url:'https://www.youtube.com/watch?v=bwOXmNJFnpw'},
+    {n:2,t:'Unemployment — Types and Measurement',ch:'CrashCourse Economics',dur:'10:06',src:'CrashCourse',sc:'src-cc',em:'👷',url:'https://www.youtube.com/watch?v=5JAQEq9h2aI'},
+    {n:3,t:'Inflation and the CPI',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'💸',url:'https://www.youtube.com/watch?v=V4_9pMPnfMM'},
+    {n:4,t:'Aggregate Demand and Supply Model',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=MYeQgYUa9jA'},
+    {n:5,t:'Fiscal Policy — Government Spending and Taxes',ch:'CrashCourse Economics',dur:'10:58',src:'CrashCourse',sc:'src-cc',em:'🏛',url:'https://www.youtube.com/watch?v=4GmQRoHprbU'},
+    {n:6,t:'The Money Supply and Money Creation',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🏦',url:'https://www.youtube.com/watch?v=3mUi9IZb4T4'},
+    {n:7,t:'Monetary Policy — Central Banks and Interest Rates',ch:'CrashCourse Economics',dur:'9:55',src:'CrashCourse',sc:'src-cc',em:'📉',url:'https://www.youtube.com/watch?v=TqMKuSkODtg'},
+    {n:8,t:'The Business Cycle',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'📈',url:'https://www.youtube.com/watch?v=VbW8o6X4j7o'},
+    {n:9,t:'Economic Growth and Productivity',ch:'CrashCourse Economics',dur:'10:00',src:'CrashCourse',sc:'src-cc',em:'🚀',url:'https://www.youtube.com/watch?v=0UGKlSHEZSg'},
+    {n:10,t:'International Trade and Balance of Payments',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'🌍',url:'https://www.youtube.com/watch?v=9ibTMUwrFl4'},
+   ],
+   expl:{title:'AP Macroeconomics',body:[
+    {type:'p',text:'Macroeconomics studies the economy as a whole — national output, employment, inflation, and government policy.'},
+    {type:'formula',text:'GDP = C + I + G + (X−M)'},
+    {type:'p',text:'C=Consumption, I=Investment, G=Government spending, X=Exports, M=Imports.'},
+    {type:'formula',text:'Money Multiplier = 1 / Reserve Requirement'},
+    {type:'tip',text:'💡 On AP FRQ: be precise about which curve shifts and in which direction, then state the effect on price level and real GDP.'},
+   ]},
+   quiz:[
+    {q:'GDP = C + I + G + ?',opts:['(M−X)','(X+M)','(X−M)','(X×M)'],ans:2,exp:'GDP = C+I+G+(X−M). Net exports = exports minus imports.'},
+    {q:'Expansionary fiscal policy involves:',opts:['Raising taxes','Cutting government spending','Lowering taxes or raising government spending','Raising interest rates'],ans:2,exp:'Expansionary fiscal policy increases aggregate demand by cutting taxes or increasing government spending.'},
+   ]},
+ ]},
+
+// ── PHYSICS (FULL ORDERED) ────────────────────────────────────────────
+{id:'physics',name:'Physics',icon:'⚛',color:'var(--blue)',bg:'var(--blue-dim)',ac:'#4A9EF5',
+ desc:'Kinematics · Forces · Energy · Waves · E&M · Quantum',levels:['9-10','11-12','college'],
+ topicList:[
+  {id:'ph-motion',name:'Kinematics — Motion',level:'9-10',
+   videos:[
+    {n:1,t:'Lesson 1 — What Is Motion? Distance vs Displacement',ch:'CrashCourse Physics',dur:'9:04',src:'CrashCourse',sc:'src-cc',em:'🚶',url:'https://www.youtube.com/watch?v=ZM8ECpBuQYE'},
+    {n:2,t:'Lesson 2 — Speed vs Velocity',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'🚗',url:'https://www.youtube.com/watch?v=BGQO-t76m8Q'},
+    {n:3,t:'Lesson 3 — Acceleration',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=FOkQszg1-j8'},
+    {n:4,t:'Lesson 4 — The 3 Kinematic Equations (How to Use Them)',ch:'The Organic Chemistry Tutor',dur:'25:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=ZzPAtPEoAFw'},
+    {n:5,t:'Lesson 5 — Velocity-Time Graphs',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'📈',url:'https://www.youtube.com/watch?v=MAS6mBRZZXA'},
+    {n:6,t:'Lesson 6 — Free Fall and Gravity',ch:'CrashCourse Physics',dur:'9:04',src:'CrashCourse',sc:'src-cc',em:'🍎',url:'https://www.youtube.com/watch?v=GUZHHpCBFOM'},
+    {n:7,t:'Lesson 7 — Projectile Motion',ch:'The Organic Chemistry Tutor',dur:'30:00',src:'YouTube',sc:'src-yt',em:'🏹',url:'https://www.youtube.com/watch?v=aY8z2qO44WA'},
+    {n:8,t:'Lesson 8 — Motion in a Straight Line — CBSE Class 9',ch:'Physics Wallah',dur:'50:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=KGp2kZ3JFrk'},
+   ],
+   expl:{title:'Kinematics — Motion',body:[
+    {type:'p',text:'Kinematics describes motion: where something is, how fast it moves, and how its speed changes. No forces — just motion.'},
+    {type:'h3',text:'The 3 kinematic equations (for uniform acceleration)'},
+    {type:'formula',text:'1.  v = u + at'},
+    {type:'formula',text:'2.  s = ut + ½at²'},
+    {type:'formula',text:'3.  v² = u² + 2as'},
+    {type:'tip',text:'💡 Pick the equation that has 3 knowns and 1 unknown. You usually have u, a, t — solve for v or s.'},
+    {type:'keypoints',items:[
+     {title:'u',text:'Initial velocity (m/s)'},
+     {title:'v',text:'Final velocity (m/s)'},
+     {title:'a',text:'Acceleration (m/s²) — g = 9.8 m/s² downward'},
+     {title:'s',text:'Displacement (m)'},
+    ]},
+   ]},
+   quiz:[
+    {q:'Car: u=0, a=3 m/s², t=4s. Final velocity?',opts:['7 m/s','10 m/s','12 m/s','15 m/s'],ans:2,exp:'v = u+at = 0+(3)(4) = 12 m/s.'},
+    {q:'Velocity is ___ but speed is ___.',opts:['vector/scalar','scalar/vector','same thing','always equal'],ans:0,exp:'Velocity is a vector (has direction); speed is a scalar (magnitude only).'},
+   ]},
+
+  {id:'ph-newton',name:"Newton's Laws",level:'9-10',
+   videos:[
+    {n:1,t:'Lesson 1 — Newton\'s First Law — Inertia',ch:'CrashCourse Physics',dur:'9:58',src:'CrashCourse',sc:'src-cc',em:'😴',url:'https://www.youtube.com/watch?v=kKKM8Y-u7ds'},
+    {n:2,t:'Lesson 2 — Newton\'s Second Law — F=ma',ch:'Khan Academy',dur:'12:00',src:'YouTube',sc:'src-yt',em:'⚡',url:'https://www.youtube.com/watch?v=ou9YMWlJgkE'},
+    {n:3,t:'Lesson 3 — Free Body Diagrams',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'📊',url:'https://www.youtube.com/watch?v=8WS83hJKEkU'},
+    {n:4,t:'Lesson 4 — Newton\'s Third Law — Action-Reaction',ch:'The Organic Chemistry Tutor',dur:'15:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=eKhZfgKFbFc'},
+    {n:5,t:'Lesson 5 — Friction — Static and Kinetic',ch:'The Organic Chemistry Tutor',dur:'20:00',src:'YouTube',sc:'src-yt',em:'🔩',url:'https://www.youtube.com/watch?v=zo7WAYkuMTE'},
+    {n:6,t:'Lesson 6 — Weight vs Mass',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=JthH2PNMR5o'},
+    {n:7,t:'Lesson 7 — Solving Newton\'s Law Problems',ch:'The Organic Chemistry Tutor',dur:'28:00',src:'YouTube',sc:'src-yt',em:'📐',url:'https://www.youtube.com/watch?v=UBaM-WIjHko'},
+    {n:8,t:'Lesson 8 — Newton\'s Laws CBSE Class 9',ch:'Physics Wallah',dur:'55:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=LN3JhIaErLk'},
+    {n:9,t:'Lesson 9 — MIT Classical Mechanics 8.01 Lecture 1',ch:'MIT OCW',dur:'51:00',src:'MIT OCW',sc:'src-mit',em:'🏫',url:'https://ocw.mit.edu/courses/8-01-physics-i-fall-2003/'},
+   ],
+   expl:{title:"Newton's Laws of Motion",body:[
+    {type:'h3',text:'Law 1 — Inertia'},
+    {type:'formula',text:'Objects stay at rest OR in uniform motion unless a net force acts.'},
+    {type:'h3',text:'Law 2 — F = ma'},
+    {type:'formula',text:'Net Force (N) = Mass (kg) × Acceleration (m/s²)'},
+    {type:'h3',text:'Law 3 — Action-Reaction'},
+    {type:'formula',text:'For every force, there is an equal and opposite reaction force.'},
+    {type:'tip',text:'💡 Always sum ALL forces to get the NET force before applying F=ma.'},
+   ]},
+   quiz:[
+    {q:'F=ma. m=6kg, a=3m/s². F=?',opts:['2N','9N','18N','24N'],ans:2,exp:'F = 6 × 3 = 18 N.'},
+    {q:'Inertia is related to:',opts:['1st Law','2nd Law','3rd Law','All three'],ans:0,exp:'Newton\'s First Law defines inertia — tendency to resist change in motion.'},
+    {q:'3rd Law: A horse pulls a cart. The cart:',opts:['Pulls the horse with less force','Does not pull the horse','Pulls the horse with equal force','Pushes the horse forward'],ans:2,exp:'Third Law: equal and opposite. The cart pulls the horse backward with the same force the horse pulls the cart forward.'},
+   ]},
+ ]},
+
+// ── CHEMISTRY (ORDERED) ───────────────────────────────────────────────
+{id:'chem',name:'Chemistry',icon:'⚗',color:'var(--orange)',bg:'var(--orange-dim)',ac:'#FB923C',
+ desc:'Atomic Structure · Reactions · Organic Chemistry',levels:['9-10','11-12'],
+ topicList:[
+  {id:'ch-atoms',name:'Atomic Structure',level:'9-10',
+   videos:[
+    {n:1,t:'Lesson 1 — What Is an Atom?',ch:'Ted-Ed',dur:'5:29',src:'Ted-Ed',sc:'src-te',em:'⚛️',url:'https://www.youtube.com/watch?v=oSCX78-8-q0'},
+    {n:2,t:'Lesson 2 — Protons, Neutrons, Electrons',ch:'CrashCourse Chemistry',dur:'11:00',src:'CrashCourse',sc:'src-cc',em:'🔵',url:'https://www.youtube.com/watch?v=FSyAehMdpyI'},
+    {n:3,t:'Lesson 3 — Atomic Number and Mass Number',ch:'Khan Academy',dur:'9:00',src:'YouTube',sc:'src-yt',em:'🔢',url:'https://www.youtube.com/watch?v=umO-SBJ8_MI'},
+    {n:4,t:'Lesson 4 — Isotopes',ch:'Khan Academy',dur:'8:00',src:'YouTube',sc:'src-yt',em:'⚖️',url:'https://www.youtube.com/watch?v=umO-SBJ8_MI&t=500'},
+    {n:5,t:'Lesson 5 — Electron Shells and Configuration',ch:'The Organic Chemistry Tutor',dur:'29:00',src:'YouTube',sc:'src-yt',em:'🔄',url:'https://www.youtube.com/watch?v=Ef_yG5Iuvqk'},
+    {n:6,t:'Lesson 6 — The Periodic Table — Groups and Periods',ch:'CrashCourse Chemistry',dur:'11:10',src:'CrashCourse',sc:'src-cc',em:'📊',url:'https://www.youtube.com/watch?v=0RRVV4Diomg'},
+    {n:7,t:'Lesson 7 — Bohr Model',ch:'Khan Academy',dur:'14:00',src:'YouTube',sc:'src-yt',em:'🌐',url:'https://www.youtube.com/watch?v=GuFQEOzFx3Y'},
+    {n:8,t:'Lesson 8 — Mole Concept and Avogadro\'s Number',ch:'CrashCourse Chemistry',dur:'11:01',src:'CrashCourse',sc:'src-cc',em:'🦔',url:'https://www.youtube.com/watch?v=AsqEkF7hcII'},
+    {n:9,t:'Lesson 9 — Atomic Structure CBSE Class 9',ch:'Physics Wallah',dur:'45:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=wTU9lFPdHOM'},
+   ],
+   expl:{title:'Atomic Structure',body:[
+    {type:'p',text:'Every atom has a nucleus (protons + neutrons) surrounded by electrons in shells.'},
+    {type:'formula',text:'Atomic number (Z) = number of protons'},
+    {type:'formula',text:'Mass number (A) = protons + neutrons'},
+    {type:'formula',text:'Neutrons = A − Z'},
+    {type:'tip',text:'💡 In a neutral atom: number of protons = number of electrons. If electrons ≠ protons, it\'s an ion.'},
+    {type:'keypoints',items:[
+     {title:'Proton',text:'+1 charge, in nucleus, determines the element'},
+     {title:'Neutron',text:'0 charge, in nucleus, determines the isotope'},
+     {title:'Electron',text:'-1 charge, in shells, determines bonding behaviour'},
+     {title:'Isotopes',text:'Same element (same Z), different number of neutrons'},
+    ]},
+   ]},
+   quiz:[
+    {q:'What determines which element an atom is?',opts:['Neutrons','Electrons','Protons','Mass number'],ans:2,exp:'The number of protons (atomic number Z) uniquely identifies the element.'},
+    {q:'Carbon-14 has 6 protons. How many neutrons?',opts:['6','8','14','20'],ans:1,exp:'Neutrons = A − Z = 14 − 6 = 8.'},
+    {q:'A neutral oxygen atom has 8 protons. Electrons?',opts:['6','8','10','16'],ans:1,exp:'Neutral atom: electrons = protons = 8.'},
+   ]},
+ ]},
+
+// ── BIOLOGY (ORDERED) ─────────────────────────────────────────────────
+{id:'bio',name:'Biology',icon:'🧬',color:'var(--green)',bg:'var(--green-dim)',ac:'#3DD68C',
+ desc:'Cells · Genetics · Evolution · Physiology',levels:['9-10','11-12'],
+ topicList:[
+  {id:'bio-cells',name:'Cell Biology',level:'9-10',
+   videos:[
+    {n:1,t:'Lesson 1 — What Is a Cell? The Cell Theory',ch:'CrashCourse Biology',dur:'9:38',src:'CrashCourse',sc:'src-cc',em:'🔬',url:'https://www.youtube.com/watch?v=8IlzKri08kk'},
+    {n:2,t:'Lesson 2 — Prokaryotic vs Eukaryotic Cells',ch:'Khan Academy',dur:'10:00',src:'YouTube',sc:'src-yt',em:'🦠',url:'https://www.youtube.com/watch?v=RQ-SMCmWB1s'},
+    {n:3,t:'Lesson 3 — Cell Organelles — Tour of the Cell',ch:'CrashCourse Biology',dur:'12:45',src:'CrashCourse',sc:'src-cc',em:'🏭',url:'https://www.youtube.com/watch?v=URUJD5NEXC8'},
+    {n:4,t:'Lesson 4 — Cell Membrane — Structure',ch:'Khan Academy',dur:'11:00',src:'YouTube',sc:'src-yt',em:'🧱',url:'https://www.youtube.com/watch?v=ZWjKbFucFbQ'},
+    {n:5,t:'Lesson 5 — Diffusion and Osmosis',ch:'CrashCourse Biology',dur:'13:16',src:'CrashCourse',sc:'src-cc',em:'🌊',url:'https://www.youtube.com/watch?v=aubZU0iWtgI'},
+    {n:6,t:'Lesson 6 — Photosynthesis',ch:'CrashCourse Biology',dur:'13:13',src:'CrashCourse',sc:'src-cc',em:'🌱',url:'https://www.youtube.com/watch?v=sQK3Yr4Sc_k'},
+    {n:7,t:'Lesson 7 — Cellular Respiration',ch:'CrashCourse Biology',dur:'13:44',src:'CrashCourse',sc:'src-cc',em:'🔥',url:'https://www.youtube.com/watch?v=00jbG_cfGuQ'},
+    {n:8,t:'Lesson 8 — Mitosis — Cell Division',ch:'CrashCourse Biology',dur:'13:57',src:'CrashCourse',sc:'src-cc',em:'✂️',url:'https://www.youtube.com/watch?v=L0k-enzoeOM'},
+    {n:9,t:'Lesson 9 — The Cell CBSE Class 9',ch:'Physics Wallah',dur:'50:00',src:'YouTube',sc:'src-yt',em:'🇮🇳',url:'https://www.youtube.com/watch?v=jAHHM7PVCRE'},
+   ],
+   expl:{title:'Cell Biology',body:[
+    {type:'p',text:'Every living thing is made of cells. The cell is the smallest unit of life that can carry out all basic life functions.'},
+    {type:'keypoints',items:[
+     {title:'Nucleus',text:'Control centre — contains DNA'},
+     {title:'Mitochondria',text:'Powerhouse — produces ATP via respiration'},
+     {title:'Ribosome',text:'Protein factory — reads mRNA to build proteins'},
+     {title:'Cell membrane',text:'Selectively permeable barrier controlling what enters/exits'},
+     {title:'Chloroplast',text:'(Plant cells) converts sunlight → glucose via photosynthesis'},
+     {title:'Cell wall',text:'(Plant cells) rigid outer layer for support and shape'},
+    ]},
+    {type:'tip',text:'💡 Plant cells have cell walls AND chloroplasts. Animal cells have neither — but have centrioles.'},
+   ]},
+   quiz:[
+    {q:'Which organelle is the "powerhouse" of the cell?',opts:['Nucleus','Ribosome','Mitochondria','Chloroplast'],ans:2,exp:'Mitochondria produce ATP via cellular respiration.'},
+    {q:'Osmosis is the movement of ___ across a membrane.',opts:['Glucose','Proteins','Water','Oxygen'],ans:2,exp:'Osmosis is specifically the diffusion of water from high to low water potential.'},
+    {q:'Which organelle is only in plant cells (not animal)?',opts:['Mitochondria','Ribosome','Nucleus','Chloroplast'],ans:3,exp:'Chloroplasts carry out photosynthesis and are found only in plant (and algal) cells.'},
+   ]},
+ ]},
+];
+
+// ══════════════════════════════════════════════════════════════
+// ENGINE
+// ══════════════════════════════════════════════════════════════
+let curSubject=null,curTopicIdx=0,quizState={},doneTopics={};
+
+function countVideos(){let n=0;SUBJECTS.forEach(s=>s.topicList.forEach(t=>n+=t.videos.length));return n;}
+document.getElementById('total-badge').textContent=countVideos()+' video links';
+
+function init(){renderSubjects('all');}
+
+function filterLevel(level,btn){
+  document.querySelectorAll('.lf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSubjects(level);
+}
+
+function renderSubjects(level){
+  const g=document.getElementById('subjects-grid');
+  const f=SUBJECTS.filter(s=>level==='all'||s.levels.includes(level));
+  let tv=0;f.forEach(s=>s.topicList.forEach(t=>tv+=t.videos.length));
+  document.getElementById('scl').textContent=f.length+' subjects · '+tv+' video links';
+  g.innerHTML=f.map(s=>{
+    const vc=s.topicList.reduce((a,t)=>a+t.videos.length,0);
+    return `<div class="sc" style="--ac:${s.ac}" onclick="openSubject('${s.id}')">
+      ${s.ap?'<div class="ap-tag">AP Course</div>':''}
+      <div class="si" style="background:${s.bg}"><span style="color:${s.color};font-family:monospace;font-size:14px">${s.icon}</span></div>
+      <div class="sn">${s.name}</div>
+      <div class="sd">${s.desc}</div>
+      <div class="sm"><span>📹 ${vc} ordered videos</span><span>📝 ${s.topicList.length} topics</span></div>
+    </div>`;
+  }).join('');
+}
+
+function openSubject(id){
+  curSubject=SUBJECTS.find(s=>s.id===id);
+  curTopicIdx=0;
+  document.getElementById('spt').textContent=curSubject.name;
+  document.getElementById('spd').textContent=curSubject.desc;
+  renderTopicsList();
+  renderLesson(0);
+  showPage('subject');
+}
+
+function renderTopicsList(){
+  document.getElementById('topics-list').innerHTML=curSubject.topicList.map((t,i)=>`
+    <div class="ti ${i===curTopicIdx?'active':''} ${doneTopics[curSubject.id+i]?'done':''}" onclick="selectTopic(${i})">
+      <div class="tdot"></div>
+      <div class="tin">${t.name} <span style="font-size:10px;color:var(--soft)">${t.level}</span></div>
+      <div class="vcc">${t.videos.length}</div>
+    </div>`).join('');
+}
+
+function selectTopic(idx){
+  curTopicIdx=idx;
+  renderTopicsList();
+  renderLesson(idx);
+  document.getElementById('lesson-panel').scrollTop=0;
+}
+
+function renderLesson(idx){
+  const t=curSubject.topicList[idx];
+  document.getElementById('lesson-panel').innerHTML=`
+    <div class="lt">${t.name}</div>
+    <div class="lm">
+      <span>📹 ${t.videos.length} videos in order</span>
+      <span>📝 Notes</span>
+      <span>🧠 ${t.quiz.length} quiz questions</span>
+      <span style="background:var(--gold-dim);color:var(--gold);padding:1px 8px;border-radius:50px;font-size:11px;font-weight:600">${t.level}</span>
+    </div>
+    <div class="ltabs">
+      <button class="ltab active" onclick="switchTab('videos',this)">📹 Videos (${t.videos.length})</button>
+      <button class="ltab" onclick="switchTab('explain',this)">📝 Notes</button>
+      <button class="ltab" onclick="switchTab('quiz',this)">🧠 Quiz</button>
+    </div>
+    <div class="tp active" id="tp-videos">${renderVideos(t)}</div>
+    <div class="tp" id="tp-explain">${renderExplanation(t)}</div>
+    <div class="tp" id="tp-quiz">${renderQuiz(t,idx)}</div>
+  `;
+  initQuiz(t,idx);
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tp-'+name).classList.add('active');
+}
+
+function renderVideos(t){
+  let h=`<div class="ext-note">ℹ️ Videos open on YouTube / MIT / NPTEL. LearnPath only links — we never host video content.</div>`;
+  h+=`<div class="playlist-note">▶️ Videos are arranged in curriculum order (Lesson 1 → 2 → 3…). Watch from top to bottom — no searching needed.</div>`;
+  h+=`<div class="vst">Full course sequence — ${t.videos.length} lessons</div><div class="vcs">`;
+  t.videos.forEach(v=>{
+    h+=`<a class="vc" href="${v.url}" target="_blank" rel="noopener noreferrer">
+      <div class="vc-order">${v.n}</div>
+      <div class="vth">${v.em}</div>
+      <div class="vb">
+        <div class="vtitle">${v.t}</div>
+        <div class="vmeta"><span>${v.ch}</span><span>⏱ ${v.dur}</span></div>
+      </div>
+      <div class="vsrc ${v.sc}">${v.src}</div>
+      <div class="varrow">↗</div>
+    </a>`;
+  });
+  h+=`</div>
+  <div style="margin-top:1rem;padding:0.85rem;background:var(--card2);border-radius:10px;font-size:12px;color:var(--muted);">
+    ✅ Finished watching? Switch to <strong style="color:var(--text);cursor:pointer" onclick="document.querySelectorAll('.ltab')[1].click()">📝 Notes</strong> to consolidate, then test with <strong style="color:var(--gold);cursor:pointer" onclick="document.querySelectorAll('.ltab')[2].click()">🧠 Quiz</strong>.
+  </div>`;
+  return h;
+}
+
+function renderExplanation(t){
+  let h=`<div class="expl-h2">${t.expl.title}</div>`;
+  (t.expl.body||[]).forEach(b=>{
+    if(b.type==='p')h+=`<p class="expl-p">${b.text}</p>`;
+    else if(b.type==='h3')h+=`<div class="expl-h3">${b.text}</div>`;
+    else if(b.type==='formula')h+=`<div class="expl-formula">${b.text}</div>`;
+    else if(b.type==='tip')h+=`<div class="expl-tip">${b.text}</div>`;
+    else if(b.type==='keypoints')h+=`<div class="kps">${b.items.map(k=>`<div class="kp"><strong>${k.title}</strong>${k.text}</div>`).join('')}</div>`;
+  });
+  return h;
+}
+
+function renderQuiz(t,idx){
+  return `<div>
+    <div class="qprog"><div class="qpb"><div class="qpf" id="qpf-${idx}" style="width:0%"></div></div><div class="qpl" id="qpl-${idx}">0/${t.quiz.length}</div></div>
+    <div id="qc-${idx}"></div>
+  </div>`;
+}
+
+function initQuiz(t,idx){quizState[idx]={cur:0,score:0,answered:false};showQ(t,idx);}
+
+function showQ(t,idx){
+  const s=quizState[idx];const q=t.quiz[s.cur];
+  if(!q){showResult(t,idx);return;}
+  s.answered=false;
+  const opts=q.opts.map((o,i)=>`<div class="qopt" onclick="answerQ(${idx},${i},${q.ans},this)"><div class="ol">${'ABCD'[i]}</div>${o}</div>`).join('');
+  document.getElementById(`qc-${idx}`).innerHTML=`<div class="qqc">
+    <div class="qqnum">Q${s.cur+1} of ${t.quiz.length}</div>
+    <div class="qqt">${q.q}</div>
+    <div class="qopts">${opts}</div>
+    <div class="qfb" id="qfb-${idx}"></div>
+    <div class="qctrl"><div class="qsc">Score: ${s.score}/${s.cur}</div><button class="qnext" id="qnext-${idx}" onclick="nextQ(${idx})">Next →</button></div>
+  </div>`;
+  updProg(t,idx);
+}
+
+function answerQ(idx,chosen,correct,el){
+  const s=quizState[idx];if(s.answered)return;s.answered=true;
+  const t=curSubject.topicList[idx];const q=t.quiz[s.cur];
+  el.parentElement.querySelectorAll('.qopt').forEach((o,i)=>{
+    if(i===correct)o.classList.add('correct');
+    else if(i===chosen&&chosen!==correct)o.classList.add('wrong');
+  });
+  const fb=document.getElementById(`qfb-${idx}`);
+  if(chosen===correct){s.score++;fb.className='qfb correct show';fb.innerHTML='✅ Correct! '+q.exp;}
+  else{fb.className='qfb wrong show';fb.innerHTML='❌ '+q.exp;}
+  document.getElementById(`qnext-${idx}`).style.display='block';
+  updProg(t,idx);
+}
+
+function nextQ(idx){
+  const t=curSubject.topicList[idx];quizState[idx].cur++;
+  if(quizState[idx].cur>=t.quiz.length)showResult(t,idx);
+  else showQ(t,idx);
+}
+
+function showResult(t,idx){
+  const s=quizState[idx];const pct=Math.round(s.score/t.quiz.length*100);
+  const emoji=pct>=80?'🎉':pct>=60?'👍':'📖';
+  const msg=pct>=80?'Excellent! Move to the next topic.':pct>=60?'Good. Try again to strengthen your understanding.':'Re-watch the videos and re-read the notes, then retry.';
+  doneTopics[curSubject.id+idx]=pct>=60;renderTopicsList();
+  document.getElementById(`qc-${idx}`).innerHTML=`<div class="qres">
+    <div class="re">${emoji}</div><div class="rs">${pct}%</div>
+    <p class="rt">${s.score}/${t.quiz.length} correct — ${msg}</p>
+    <button class="rr" onclick="initQuiz(curSubject.topicList[${idx}],${idx})">Try Again</button>
+  </div>`;
+}
+
+function updProg(t,idx){
+  const s=quizState[idx];
+  const el=document.getElementById(`qpf-${idx}`);const lbl=document.getElementById(`qpl-${idx}`);
+  if(el)el.style.width=(s.cur/t.quiz.length*100)+'%';
+  if(lbl)lbl.textContent=s.cur+'/'+t.quiz.length;
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const map={home:0,problem:1,mentor:2,about:3};
+  if(map[name]!==undefined)document.querySelectorAll('.nb')[map[name]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function handleSearch(q){
+  if(!q.trim())return;const l=q.toLowerCase();
+  for(const s of SUBJECTS){
+    for(let i=0;i<s.topicList.length;i++){
+      const t=s.topicList[i];
+      if(t.name.toLowerCase().includes(l)||s.name.toLowerCase().includes(l)||t.videos.some(v=>v.t.toLowerCase().includes(l))){
+        curSubject=s;curTopicIdx=i;openSubject(s.id);selectTopic(i);return;
+      }
+    }
+  }
+}
+
+function submitForm(){
+  const n=document.getElementById('f-name').value;
+  const e=document.getElementById('f-email').value;
+  const s=document.getElementById('f-subject').value;
+  if(!n||!e||!s){alert('Please fill in your name, email, and subject area.');return;}
+  document.getElementById('apply-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+
+init();
+</script>
+</body>
+</html>
